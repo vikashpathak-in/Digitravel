@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "DigiTravel",
+  "short_name": "DigiTravel",
+  "description": "Explore India, plan journeys and organise travel from one place.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFBF5",
+  "theme_color": "#0F3460",
+  "categories": [
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "./icons/digitravel-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
