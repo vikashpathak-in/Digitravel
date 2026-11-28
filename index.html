@@ -370,6 +370,22 @@ footer { background:var(--navy2); color:rgba(255,255,255,.72); padding:44px 24px
 .dt-popup-actions a,.dt-popup-actions button{flex:1;min-width:150px;text-align:center}
 @media(max-width:520px){.dt-popup{padding:20px;border-radius:14px}.dt-popup h2{font-size:21px}}
 
+
+/* ── FLOATING BLOG + INSTAGRAM SHORTCUTS ── */
+#dt-floating-social{position:fixed;right:14px;top:48%;transform:translateY(-50%);z-index:250;display:flex;flex-direction:column;gap:10px}
+#dt-floating-social a{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 14px;border-radius:999px;color:#fff;text-decoration:none;font:800 12px/1.2 var(--font-b);box-shadow:0 5px 18px rgba(15,23,42,.22);transition:transform .18s,box-shadow .18s}
+#dt-floating-social a:hover{transform:translateX(-4px);box-shadow:0 8px 24px rgba(15,23,42,.28)}
+#dt-floating-social .dt-float-blog{background:var(--navy)}
+#dt-floating-social .dt-float-instagram{background:linear-gradient(110deg,#833AB4,#E1306C,#F77737)}
+#dt-floating-social .dt-float-icon{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:15px}
+#dt-floating-social a:focus-visible{outline:3px solid #FBBF24;outline-offset:3px}
+@media(max-width:700px){
+ #dt-floating-social{top:auto;right:10px;bottom:78px;transform:none;gap:8px}
+ #dt-floating-social a{min-height:42px;padding:9px 12px;font-size:11px}
+ #dt-floating-social a:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){#dt-floating-social a{transition:none}}
+
 </style>
 <link rel="canonical" href="https://vikashpathak-in.github.io/Digitravel/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -2788,6 +2804,16 @@ setTimeout(showDailyDigiAnnouncement,900);
  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('DigiTravel offline setup:',error)));}
 })();
 </script>
+
+
+<nav id="dt-floating-social" aria-label="DigiTravel quick links">
+ <a class="dt-float-blog" href="./blogs.html" aria-label="Read DigiTravel blogs and travel guides">
+  <span class="dt-float-icon" aria-hidden="true">✎</span><span>Travel Blog</span>
+ </a>
+ <a class="dt-float-instagram" href="https://www.instagram.com/digit_ravel/" target="_blank" rel="noopener noreferrer" aria-label="Follow DigiTravel on Instagram">
+  <span class="dt-float-icon" aria-hidden="true">◎</span><span>Instagram</span>
+ </a>
+</nav>
 
 <footer aria-label="DigiTravel social links" style="background:#0F3460;color:#fff;text-align:center;padding:22px 16px 28px;margin-top:24px;font-family:Inter,system-ui,sans-serif">
   <p style="font-weight:800;font-size:14px;margin:0 0 8px">Stay connected with DigiTravel</p>
