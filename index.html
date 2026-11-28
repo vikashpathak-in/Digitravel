@@ -9,6 +9,11 @@
 <meta property="og:title" content="DigiTravel – Explore India. Plan Better. Travel Smarter."/>
 <meta property="og:description" content="Discover destinations, build itineraries, plan group trips and budget your journey across India."/>
 <meta name="theme-color" content="#0F3460"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="DigiTravel"/>
+<link rel="apple-touch-icon" href="./icons/digitravel-icon.svg"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇳</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -2708,6 +2713,37 @@ setTimeout(showDailyDigiAnnouncement,900);
 <section aria-label="Today's update" style="max-width:980px;margin:18px auto 28px;padding:0 18px;font-family:system-ui,-apple-system,Segoe UI,sans-serif"><div style="background:#f1f7fb;border:1px solid #cbdde9;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="min-width:220px;flex:1"><div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#27618f;margin-bottom:5px">Today's Update · 28 Nov 2026</div><h2 style="font-size:19px;line-height:1.3;margin:0 0 5px;color:#163a59">How to Plan a Train Connection in India: A Practical Checklist</h2><p style="margin:0;color:#536b80;font-size:14px">A practical guide to planning two-train journeys, checking station transfers, allowing a sensible buffer and preparing for delays.</p></div><a href="blog-plan-train-connection-india-2026-11-28.html" style="display:inline-block;background:#174f7a;color:#fff;text-decoration:none;font-weight:750;padding:10px 15px;border-radius:9px">Read today's blog →</a></div></section>
 
 <section aria-label="Browse the knowledge centre" style="max-width:980px;margin:12px auto 34px;padding:0 18px;font-family:system-ui,-apple-system,Segoe UI,sans-serif"><div style="text-align:center;padding:16px 12px"><a href="blogs.html" style="display:inline-block;border:1px solid #b9ccdc;border-radius:999px;padding:10px 17px;color:#174f7a;text-decoration:none;font-weight:800">Browse all articles &amp; guides →</a></div></section>
+
+
+<section id="dt-install-card" aria-label="Install DigiTravel app" style="max-width:980px;margin:18px auto;padding:0 18px;font-family:Inter,system-ui,sans-serif">
+ <div style="background:linear-gradient(135deg,#0F3460,#16213E);color:#fff;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 8px 28px rgba(15,52,96,.18)">
+  <div style="display:flex;align-items:center;gap:13px;flex:1;min-width:220px"><img src="./icons/digitravel-icon.svg" alt="" width="54" height="54" style="border-radius:13px"><div><h2 style="font-size:19px;margin:0 0 4px">Take DigiTravel with you</h2><p style="font-size:13px;opacity:.82;margin:0">Install the app for quick access from your home screen.</p></div></div>
+  <button id="dt-install-button" type="button" style="background:#F97316;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:14px">Install DigiTravel</button>
+  <p id="dt-install-help" role="status" style="display:none;width:100%;font-size:12px;opacity:.85;margin:0"></p>
+ </div>
+</section>
+<script>
+(()=>{
+ let deferredInstallPrompt=null;
+ const button=document.getElementById('dt-install-button');
+ const help=document.getElementById('dt-install-help');
+ const card=document.getElementById('dt-install-card');
+ if(!button||!card)return;
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(isStandalone){button.textContent='App installed';button.disabled=true;button.style.opacity='.7';help.textContent='DigiTravel is already installed on this device.';help.style.display='block';return;}
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;button.style.display='inline-block';help.style.display='none';});
+ button.addEventListener('click',async()=>{
+  if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;help.textContent=choice.outcome==='accepted'?'DigiTravel installation started.':'You can install DigiTravel later from your browser menu.';help.style.display='block';deferredInstallPrompt=null;return;}
+  const ua=navigator.userAgent||'';
+  if(/iphone|ipad|ipod/i.test(ua)){help.textContent='On iPhone or iPad: open this page in Safari, tap Share, then choose Add to Home Screen.';}
+  else if(/android/i.test(ua)){help.textContent='Open this page in Chrome, tap the ⋮ menu, then choose Install app or Add to Home screen.';}
+  else{help.textContent='Use your browser menu and choose Install DigiTravel or Install app, if available.';}
+  help.style.display='block';
+ });
+ window.addEventListener('appinstalled',()=>{button.textContent='App installed';button.disabled=true;help.textContent='DigiTravel has been added to your device.';help.style.display='block';});
+ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('DigiTravel offline setup:',error)));}
+})();
+</script>
 
 <footer aria-label="DigiTravel social links" style="background:#0F3460;color:#fff;text-align:center;padding:22px 16px 28px;margin-top:24px;font-family:Inter,system-ui,sans-serif">
   <p style="font-weight:800;font-size:14px;margin:0 0 8px">Stay connected with DigiTravel</p>
