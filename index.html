@@ -2092,6 +2092,40 @@ function travelOffersBlock(title, subtitle, offers){
   </section>`;
 }
 
+function serviceRequestPanel(service,title,description){
+  return `<section class="card" style="padding:20px;margin:0 0 24px;border:1.5px solid var(--steel)">
+    <div class="sec-eyebrow">DIGITRAVEL · ${title.toUpperCase()}</div>
+    <h3 style="font-family:var(--font-d);font-size:21px;margin:3px 0 6px">Plan it with DigiTravel</h3>
+    <p style="font-size:13px;color:var(--slate);line-height:1.6;margin:0 0 14px">${description} Submit a request and keep a copy on this device. For a response, send it to DigiTravel on WhatsApp.</p>
+    <form onsubmit="saveServiceRequest(event,'${service}')" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px">
+      <label><span class="field-lbl">Starting city / From</span><input class="field" name="from" placeholder="e.g. Bengaluru" maxlength="100"></label>
+      <label><span class="field-lbl">Destination / To</span><input class="field" name="to" placeholder="Enter destination" required maxlength="100"></label>
+      <label><span class="field-lbl">Travel / Check-in date</span><input class="field" name="date" type="date" min="${new Date().toISOString().slice(0,10)}" required></label>
+      <label><span class="field-lbl">Travellers / Guests</span><input class="field" name="people" type="number" min="1" max="50" value="2" required></label>
+      <label><span class="field-lbl">Budget (₹, total)</span><input class="field" name="budget" type="number" min="0" step="500" placeholder="Your budget"></label>
+      <label style="grid-column:1/-1"><span class="field-lbl">Requirements (optional)</span><input class="field" name="notes" placeholder="Class, hotel category, duration, visa type or other preferences" maxlength="300"></label>
+      <button class="btn-primary" type="submit" style="padding:12px">Save & send request on WhatsApp</button>
+    </form>
+    <div id="dt-requests-${service}" aria-live="polite" style="font-size:12px;color:var(--slate);margin-top:12px"></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:8px">Note: Saving stores the request in this browser only. It does not check live availability, prices, bookings or visa status.</div>
+  </section>`;
+}
+function saveServiceRequest(event,service){
+  event.preventDefault();
+  const form=event.currentTarget;
+  const data=Object.fromEntries(new FormData(form).entries());
+  const item={id:'req-'+Date.now(),service,from:(data.from||'').trim(),to:(data.to||'').trim(),date:data.date,people:Number(data.people||1),budget:data.budget?Number(data.budget):null,notes:(data.notes||'').trim(),createdAt:new Date().toISOString()};
+  if(!item.to||!item.date||item.people<1){toast('Please complete destination, date and traveller details.');return;}
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem('digitravel_service_requests')||'[]');}catch(e){}
+  saved.unshift(item);
+  try{localStorage.setItem('digitravel_service_requests',JSON.stringify(saved.slice(0,30)));}catch(e){toast('Could not save this request in browser storage.');return;}
+  const msg='Hello DigiTravel, please assist with my '+service+' request.\\nFrom: '+(item.from||'Not specified')+'\\nDestination: '+item.to+'\\nDate: '+item.date+'\\nTravellers/Guests: '+item.people+'\\nBudget: '+(item.budget?'₹'+item.budget:'Flexible / not specified')+'\\nRequirements: '+(item.notes||'Not specified');
+  const root=document.getElementById('dt-requests-'+service);
+  if(root)root.innerHTML='<div style="padding:10px;background:var(--ice);border-radius:9px">Request saved on this device. <a style="font-weight:900;color:var(--jade)" href="https://wa.me/918539979271?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener noreferrer">Tap here to send it to DigiTravel on WhatsApp ↗</a></div>';
+  form.reset();
+  if(form.elements.people)form.elements.people.value='2';
+}
 function flightAlertPanel(){
   return `<section class="card" style="padding:20px;margin:0 0 24px;border:2px solid rgba(13,115,119,.28);background:linear-gradient(135deg,var(--white),var(--ice))">
     <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
@@ -2285,6 +2319,7 @@ function sectionRail(){
     {tag:'redRail · Convenience Fee',valid:'Till 31 Mar · year not printed',title:'ZERO convenience fee with NOFEE',detail:'The current redRail offer page lists a zero-convenience-fee offer for eligible app users.',code:'NOFEE',url:'https://mpp.redbus.in/railways',sourceUrl:'https://www.redbus.in/train-tickets/offers',termsUrl:'https://www.redbus.in/train-tickets/offers',checked:'19 Nov 2026',note:'The offer listing does not print the year beside 31 Mar. Check that the fee is removed in the payment summary.',terms:[{label:'Benefit',value:'Zero convenience fee on eligible train-ticket bookings.'},{label:'Eligibility / payment',value:'One use per registered user; redRail app only; mobile number must be verified through OTP. No specific payment instrument is stated.'},{label:'Minimum booking value',value:'Not stated.'},{label:'Booking validity',value:'The redBus offers listing shows validity till 31 Mar; the year is not printed.'},{label:'Travel validity',value:'Not separately stated.'},{label:'Exclusions / conditions',value:'One use per registered user. Confirm the fee waiver appears in the final payment summary.'}]}
   ]);
   return sectionHeader('cmp-rail','🚄','Railway','Find train tools, compare booking services and check current railway offers.')
+    + serviceRequestPanel('railway','Railway','Share your route, journey date and class preference for train-planning help.')
     + '<div style="margin:12px 0 18px"><button class="btn-primary" onclick="nav(this.dataset.page)" data-page="rail">Open Train Route Search & Journey Planner</button></div>'
     + railAssistantHTML()
     + currentRailOffers
@@ -2308,6 +2343,7 @@ function sectionBus(){
   const govBuses=BKPLAT.buses.filter(p=>p.ty==='Govt');
   const pvtBuses=BKPLAT.buses.filter(p=>p.ty==='Private');
   return sectionHeader('cmp-bus','🚌','Bus','Government operators for official routes; private platforms for wider selection.')
+    + serviceRequestPanel('bus','Bus','Share your route, journey date and budget to request bus options.')
     + currentBusOffers
     + `<h4 style="font-family:var(--font-d);font-size:17px;margin-bottom:12px">🏛️ Government Operators</h4>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:22px">
@@ -2330,6 +2366,7 @@ function sectionHotels(){
     {tag:'Thomas Cook · Taj Stay',valid:'Till 30 Nov 2026',title:'Additional 10% OFF online Taj bookings',detail:'Thomas Cook lists an additional 10% discount for eligible online Taj bookings.',code:'TCTAJ10',url:'https://www.thomascook.in/hotels',sourceUrl:'https://www.thomascook.in/holiday-offers',checked:'18 Nov 2026',note:'The current public offer listing confirms the code, benefit and expiry but does not expose full property, minimum-spend or payment terms.',terms:[{label:'Benefit',value:'Additional 10% off, using code TCTAJ10.'},{label:'Eligible customers / payment',value:'Online Taj hotel bookings, as stated on the Thomas Cook offer listing. Payment method and customer segment are not specified.'},{label:'Minimum booking value',value:'Not stated.'},{label:'Booking validity',value:'Till 30 Nov 2026.'},{label:'Stay validity',value:'Not stated on the offer listing.'},{label:'Exclusions / conditions',value:'The listing does not detail eligible Taj properties, blackout dates, minimum nights, cancellation rules or offer-clubbing restrictions. Confirm with Thomas Cook before payment.'}]}
   ]);
   return sectionHeader('cmp-hotels','🏨','Hotels','Compare across major hotel booking platforms.')
+    + serviceRequestPanel('hotels','Hotels','Request hotel suggestions using your destination, check-in date, guests and budget.')
     + currentHotelOffers
     + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:44px">
     ${BKPLAT.hotels.map(p=>`
@@ -2429,6 +2466,7 @@ function sectionHoliday(){
     </article>`;
 
   return sectionHeader('cmp-holiday','🎒','Holiday Packages','Explore curated packages and compare established tour operators.')
+    + serviceRequestPanel('holidays','Holiday Packages','Request a customised holiday plan with your destination, dates, group size and total budget.')
     + currentHolidayOffers
     + featuredKerala
     + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
@@ -2457,6 +2495,7 @@ function sectionVisa(){
     {best:true,tag:'MakeMyTrip · Luxembourg Flights',valid:'Till 30 Nov 2026',title:'Visa Rejection Refund feature for ₹1',detail:'MakeMyTrip lists the feature at ₹1 for flights to Luxembourg. The linked policy covers qualifying e-Visa rejection only, not the cost of the trip.',url:'https://www.makemytrip.com/flights/',sourceUrl:'https://www.makemytrip.com/promos/etihad-airways-sale-051126.html',termsUrl:'https://promos.makemytrip.com/visa-rejection-refund-tncs-270325.html',checked:'19 Nov 2026',note:'This is a visa-related add-on attached to a Luxembourg flight offer, not a visa fee waiver or a guarantee of visa approval. The policy applies to e-Visa rejections only and caps the covered visa fee and service fee at ₹5,000 per passenger.',terms:[{label:'Benefit',value:'Visa Rejection Refund feature priced at ₹1 for flights to Luxembourg.'},{label:'Eligibility',value:'The offer listing is tied to Luxembourg flight bookings. The linked MMT policy applies only to visa applications made through MakeMyTrip and only to e-Visa rejections.'},{label:'Payment method',value:'No eligible payment method is stated.'},{label:'Minimum booking value',value:'Not stated.'},{label:'Booking validity',value:'Till 30 Nov 2026.'},{label:'Travel validity',value:'Not stated on the offer page.'},{label:'Policy coverage',value:'Maximum refund is ₹5,000 per passenger, limited to the visa application service fee and visa fee. It does not cover flights, hotels, forex, holidays or other travel costs. Required claim documents must be submitted within 72 hours of rejection; refund processing usually takes 7 days after valid documents are submitted.'},{label:'Exclusions / conditions',value:'Visa delay and transit-visa rejection are excluded. The policy covers e-Visa rejection only; an active application already pending with an embassy is excluded. Full cancellation voids the offer. Partial cancellation may void or reduce it. The offer cannot be combined with other MMT offers. Travel agents booking for customers are not eligible. Claims submitted more than 3 days after travel start are not processed.'}]}
   ]);
   return sectionHeader('cmp-visa','🛂','Visa & e-Visa','Visa information and current visa-linked offers. Visa approval remains with the relevant embassy or authority.')
+    + serviceRequestPanel('visa','Visa Assistance','Share your destination, intended travel date, traveller count and visa requirements for assistance.')
     + currentVisaOffers;
 }
 
