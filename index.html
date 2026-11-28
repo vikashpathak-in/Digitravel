@@ -1144,7 +1144,34 @@ function renderSearch(q){
       <div class="si-icon">${r.emoji}</div>
       <div><div style="font-weight:800;font-size:15px">${r.name}</div><div style="font-size:12px;color:var(--muted);margin-top:2px">${r.meta}</div></div>
     </div>`).join('');
-  if(!res.length) el.innerHTML='<p style="text-align:center;color:var(--muted);padding:24px">No results. Try a different keyword.</p>';
+  if(!res.length) el.innerHTML='<p style="text-align:center;color:var(--muted);padding:24px">No destination matches. You can still compare travel options below.</p>';
+  const travelType=detectTravelSearch(q);
+  if(travelType && q){
+    const links=travelSearchLinks(travelType,q);
+    el.insertAdjacentHTML('afterbegin',`<section style="padding:14px 12px 16px;border-bottom:1px solid var(--steel);margin-bottom:8px">
+      <div style="font-size:11px;font-weight:900;letter-spacing:1px;color:var(--saffron);text-transform:uppercase;margin-bottom:8px">${links.title}</div>
+      <div style="font-size:13px;color:var(--slate);margin-bottom:10px">Compare current results on these platforms. Prices and availability are confirmed on the provider's website.</div>
+      <div style="display:grid;gap:8px">${links.items.map(item=>`<a href="${item.url}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;border:1px solid var(--steel);border-radius:10px;padding:10px 12px;color:var(--ink);background:var(--white)"><span><strong>${item.name}</strong><small style="display:block;color:var(--muted);margin-top:2px">${item.note}</small></span><b style="color:var(--teal);white-space:nowrap">Compare ↗</b></a>`).join('')}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:10px">DigiTravel does not yet receive live supplier prices. This is a comparison shortcut, not a verified cheapest-price ranking.</div>
+    </section>`);
+  }
+}
+function detectTravelSearch(q){
+ if(/\b(flight|flights|airfare|airline|plane|air ticket)\b/.test(q))return 'flights';
+ if(/\b(train|trains|rail|railway|irctc|pnr|train ticket)\b/.test(q))return 'trains';
+ if(/\b(hotel|hotels|stay|room|resort|homestay)\b/.test(q))return 'hotels';
+ if(/\b(bus|buses|bus ticket|coach)\b/.test(q))return 'buses';
+ return '';
+}
+function travelSearchLinks(type,q){
+ const query=encodeURIComponent(q.replace(/\b(flight|flights|airfare|airline|plane|air ticket|train|trains|rail|railway|irctc|pnr|train ticket|hotel|hotels|stay|room|resort|homestay|bus|buses|bus ticket|coach)\b/gi,' ').replace(/\s+/g,' ').trim()||q);
+ const config={
+  flights:{title:'Flight fare comparison',items:[{name:'Google Flights',url:'https://www.google.com/travel/flights?q='+query,note:'Search route and compare fares'},{name:'Skyscanner',url:'https://www.skyscanner.co.in/transport/flights/'+query.toLowerCase().replace(/[^a-z0-9]+/g,'-'),note:'Compare airlines and travel dates'},{name:'MakeMyTrip',url:'https://www.makemytrip.com/flights/',note:'Check Indian flight offers'},{name:'Airline websites',url:'https://www.google.com/search?q='+encodeURIComponent(q+' official airline booking'),note:'Verify the airline's direct fare'}]},
+  trains:{title:'Train search and booking',items:[{name:'IRCTC (official booking)',url:'https://www.irctc.co.in/nget/train-search',note:'Check availability and book official tickets'},{name:'Google search',url:'https://www.google.com/search?q='+encodeURIComponent(q+' train availability fare'),note:'Find route, train and fare information'},{name:'ConfirmTkt',url:'https://www.confirmtkt.com/',note:'Check train options and waitlist information'},{name:'RailYatri',url:'https://www.railyatri.in/',note:'Check train schedules and running information'}]},
+  hotels:{title:'Hotel price comparison',items:[{name:'Google Hotels',url:'https://www.google.com/travel/hotels?q='+query,note:'Compare hotel rates and locations'},{name:'Booking.com',url:'https://www.booking.com/searchresults.html?ss='+query,note:'Compare room options and cancellation terms'},{name:'Agoda',url:'https://www.agoda.com/search?city='+query,note:'Check hotel deals'},{name:'MakeMyTrip',url:'https://www.makemytrip.com/hotels/',note:'Check domestic hotel prices'}]},
+  buses:{title:'Bus fare comparison',items:[{name:'redBus',url:'https://www.redbus.in/',note:'Compare operators, seats and fares'},{name:'AbhiBus',url:'https://www.abhibus.com/',note:'Check bus schedules and offers'},{name:'MakeMyTrip',url:'https://www.makemytrip.com/bus-tickets/',note:'Compare bus options'}]}
+ };
+ return config[type];
 }
 function handleSrch(type,name){
   document.getElementById('search-overlay').classList.remove('open');
@@ -2071,6 +2098,19 @@ const BKPLAT={
     {n:'Thrillophilia',  u:'https://www.thrillophilia.com',       lo:'🎯',ft:'Activities & experience packages',  nt:'Best for adventure and day-activity bookings.'},
   ],
 };
+
+function travelGuideCard(kind){
+ const guides={
+  flights:{icon:'✈️',title:'Flight travel guide',headline:'How to compare flight fares before booking',body:'Compare the same route, dates, baggage allowance, refund rules and payment fees across airline websites and booking platforms. A low headline fare may cost more after add-ons.',link:'blogs.html',label:'Read flight guides'},
+  trains:{icon:'🚆',title:'Railway travel guide',headline:'Plan train connections and avoid risky transfers',body:'Check station names, transfer time, train running history, class availability and refund rules. Always confirm ticket availability and final fare on IRCTC before payment.',link:'blog-plan-train-connection-india-2026-11-28.html',label:'Read railway guide'},
+  buses:{icon:'🚌',title:'Bus travel guide',headline:'Compare bus operators, boarding points and policies',body:'Check the exact boarding and drop points, bus type, operator reviews, cancellation window and luggage rules before comparing the final payable fare.',link:'blogs.html',label:'Read bus guides'},
+  hotels:{icon:'🏨',title:'Hotel booking guide',headline:'Compare hotel prices beyond the room rate',body:'Compare the same room type, guest count, taxes, breakfast, cancellation policy and payment terms. Check the total price for the full stay before choosing.',link:'blogs.html',label:'Read hotel guides'}
+ };
+ const g=guides[kind]; if(!g)return '';
+ return `<section aria-label="${g.title}" style="background:linear-gradient(120deg,rgba(8,47,79,.06),rgba(249,115,22,.08));border:1px solid var(--steel);border-radius:14px;padding:18px 20px;margin:0 0 20px">
+ <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:28px">${g.icon}</div><div style="flex:1"><div style="font-size:10px;font-weight:900;letter-spacing:1.2px;color:var(--saffron);text-transform:uppercase">${g.title}</div><h3 style="font-size:17px;margin:4px 0 6px">${g.headline}</h3><p style="font-size:13px;line-height:1.65;color:var(--slate);margin:0 0 12px">${g.body}</p><a href="${g.link}" style="font-size:13px;font-weight:850;color:var(--teal);text-decoration:none">${g.label} →</a></div></div></section>`;
+}
+
 function sectionHeader(id,icon,title,sub){
   return `<div id="${id}" style="scroll-margin-top:90px;margin-bottom:16px;padding-top:8px;border-top:3px solid var(--saffron)">
     <h3 style="font-family:var(--font-d);font-size:22px;margin:14px 0 4px">${icon} ${title}</h3>
@@ -2208,6 +2248,7 @@ function sectionAir(){
     {best:true,tag:'Air India · SBI/Tata Credit Card EMI',valid:'Book by 7 Dec 2026',title:'12% OFF with SBICEMI · up to ₹10,000',detail:'Eligible SBI/Tata credit-card EMI transactions of 3 months or more. Domestic and international caps and minimum spends differ.',code:'SBICEMI',url:'https://www.airindia.com/en-in/book-flights/',sourceUrl:'https://www.airindia.com/in/en/book/exclusive-deals/sbicardbank-EMI-discount-offer.html',checked:'19 Nov 2026',note:'Only specific SBI/Tata card BINs qualify. Check the eligible card and discount shown before payment.',terms:[{label:'Benefit',value:'Flat 12% off base fare. Domestic: maximum ₹2,000 per PNR. International: maximum ₹10,000 per PNR.'},{label:'Eligibility / payment',value:'Legal residents of India with eligible SBI/Tata Credit Cards; Credit Card EMI tenure of 3 months or more. Only specific BINs qualify. Business, commercial and corporate cards are excluded.'},{label:'Minimum booking value',value:'₹5,000 for domestic flights; ₹25,000 for international flights.'},{label:'Booking validity',value:'9 Oct 2026 through 7 Dec 2026.'},{label:'Travel validity',value:'Not separately stated on the official offer page.'},{label:'Exclusions / conditions',value:'Air India website/app only; Air India-operated flights only; base fare only; multi-city bookings excluded; reward-points part/full payment excluded; bookings with infants excluded; one use per customer per month; single transaction only; cannot be combined with other offers; payment must be in INR. Corporate, Paytm, Cashback and RuPay credit-card transactions via UPI are excluded.'}]}
   ]);
   const flightsHTML = sectionHeader('cmp-air','✈️','Flights','Search flights, compare airlines and booking platforms.')
+    + travelGuideCard('flights')
     + flightAlertPanel()
     + currentAirOffers
     + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:44px">
@@ -2328,6 +2369,7 @@ function sectionRail(){
     {tag:'redRail · Convenience Fee',valid:'Till 31 Mar · year not printed',title:'ZERO convenience fee with NOFEE',detail:'The current redRail offer page lists a zero-convenience-fee offer for eligible app users.',code:'NOFEE',url:'https://mpp.redbus.in/railways',sourceUrl:'https://www.redbus.in/train-tickets/offers',termsUrl:'https://www.redbus.in/train-tickets/offers',checked:'19 Nov 2026',note:'The offer listing does not print the year beside 31 Mar. Check that the fee is removed in the payment summary.',terms:[{label:'Benefit',value:'Zero convenience fee on eligible train-ticket bookings.'},{label:'Eligibility / payment',value:'One use per registered user; redRail app only; mobile number must be verified through OTP. No specific payment instrument is stated.'},{label:'Minimum booking value',value:'Not stated.'},{label:'Booking validity',value:'The redBus offers listing shows validity till 31 Mar; the year is not printed.'},{label:'Travel validity',value:'Not separately stated.'},{label:'Exclusions / conditions',value:'One use per registered user. Confirm the fee waiver appears in the final payment summary.'}]}
   ]);
   return sectionHeader('cmp-rail','🚄','Railway','Find train tools, compare booking services and check current railway offers.')
+    + travelGuideCard('trains')
     + serviceRequestPanel('railway','Railway','Share your route, journey date and class preference for train-planning help.')
     + '<div style="margin:12px 0 18px"><button class="btn-primary" onclick="nav(this.dataset.page)" data-page="rail">Open Train Route Search & Journey Planner</button></div>'
     + railAssistantHTML()
@@ -2352,6 +2394,7 @@ function sectionBus(){
   const govBuses=BKPLAT.buses.filter(p=>p.ty==='Govt');
   const pvtBuses=BKPLAT.buses.filter(p=>p.ty==='Private');
   return sectionHeader('cmp-bus','🚌','Bus','Government operators for official routes; private platforms for wider selection.')
+    + travelGuideCard('buses')
     + serviceRequestPanel('bus','Bus','Share your route, journey date and budget to request bus options.')
     + currentBusOffers
     + `<h4 style="font-family:var(--font-d);font-size:17px;margin-bottom:12px">🏛️ Government Operators</h4>
@@ -2375,6 +2418,7 @@ function sectionHotels(){
     {tag:'Thomas Cook · Taj Stay',valid:'Till 30 Nov 2026',title:'Additional 10% OFF online Taj bookings',detail:'Thomas Cook lists an additional 10% discount for eligible online Taj bookings.',code:'TCTAJ10',url:'https://www.thomascook.in/hotels',sourceUrl:'https://www.thomascook.in/holiday-offers',checked:'18 Nov 2026',note:'The current public offer listing confirms the code, benefit and expiry but does not expose full property, minimum-spend or payment terms.',terms:[{label:'Benefit',value:'Additional 10% off, using code TCTAJ10.'},{label:'Eligible customers / payment',value:'Online Taj hotel bookings, as stated on the Thomas Cook offer listing. Payment method and customer segment are not specified.'},{label:'Minimum booking value',value:'Not stated.'},{label:'Booking validity',value:'Till 30 Nov 2026.'},{label:'Stay validity',value:'Not stated on the offer listing.'},{label:'Exclusions / conditions',value:'The listing does not detail eligible Taj properties, blackout dates, minimum nights, cancellation rules or offer-clubbing restrictions. Confirm with Thomas Cook before payment.'}]}
   ]);
   return sectionHeader('cmp-hotels','🏨','Hotels','Compare across major hotel booking platforms.')
+    + travelGuideCard('hotels')
     + serviceRequestPanel('hotels','Hotels','Request hotel suggestions using your destination, check-in date, guests and budget.')
     + currentHotelOffers
     + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:44px">
