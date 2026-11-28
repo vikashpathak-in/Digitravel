@@ -1477,6 +1477,7 @@ function renderGroup(){
     </div>
     <div id="gp-step-content"></div>`;
   renderGPStep();
+  el.insertAdjacentHTML('beforeend',serviceRequestPanel('group-planner','AI Group Trip Planner','Request help with a family, group, corporate or pilgrimage itinerary.'));
 }
 function renderGPStep(){
   const el=document.getElementById('gp-step-content');
@@ -1814,6 +1815,7 @@ function renderBudget(){
       </div>
     </div>`;
   calcBudget();
+  el.insertAdjacentHTML('beforeend',serviceRequestPanel('trip-budget','Trip Budget Planner','Ask DigiTravel to help estimate and organise your trip within a total budget.'));
 }
 function calcBudget(){
   const rows=budData[budTier]||budData.standard;
@@ -1895,6 +1897,7 @@ function renderPilgrimage(){
       <button class="btn-primary" style="margin-right:12px" onclick="nav('group')">🤖 AI Group Planner</button>
       <button class="btn-wa" onclick="waOpen()">💬 WhatsApp for Help</button>
     </div>`;
+  el.insertAdjacentHTML('beforeend',serviceRequestPanel('pilgrimage','Pilgrimage Planning','Request route, stay and itinerary assistance for your pilgrimage.'));
 }
 
 /* ═══════════════════════ DAY TRIPS ═══════════════════════ */
@@ -1929,6 +1932,7 @@ function renderDaytrips(){
       </div>
     </div>`;
   el.innerHTML=section('⚡ Within 100 km — Quick Getaways',within100)+section('🕐 100–200 km — Half-Day Trips',within200)+section('🌅 200–300 km — Full Day Adventures',within300);
+  el.insertAdjacentHTML('beforeend',serviceRequestPanel('day-trips','Day Trips & Getaways','Request a one-day or weekend itinerary with travel and budget guidance.'));
 }
 
 /* ═══════════════════════ HIDDEN GEMS ═══════════════════════ */
