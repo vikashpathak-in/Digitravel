@@ -2612,7 +2612,7 @@ async function submitRailPlan(e){
 function dtEscape(value){
   return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
-window.DIGITRAVEL_OFFERS_VERSION = '2026-11-26-community-story-v1';
+window.DIGITRAVEL_OFFERS_VERSION = '2026-11-28-service-enquiry-launch-v1';
 function showDigiPopup(html,type='generic'){
   const overlay=document.getElementById('dt-popup-overlay');
   const content=document.getElementById('dt-popup-content');
@@ -2670,6 +2670,18 @@ function showDailyDigiAnnouncement(){
       "<p style='font-size:13px;color:var(--slate);line-height:1.65;margin:0 0 8px'>Explore this budget day-trip idea from Bengaluru, with train 66591 / 66592 references, local auto details and an estimated spend of ₹200 per person.</p>"+
       "<p style='font-size:12px;color:var(--slate);margin:0 0 12px'>Shared with contributor credit to <a href='https://www.instagram.com/explorewithsravs07/' target='_blank' rel='noopener noreferrer' style='color:var(--teal);font-weight:800'>@explorewithsravs07</a>. Original photos and captions are not reproduced.</p>"+
       "<div class='dt-popup-actions'><a href='community-kailasagiri-chintamani.html' class='btn-primary' style='display:inline-block;text-decoration:none'>View full travel plan ↗</a><a href='https://www.instagram.com/explorewithsravs07/' target='_blank' rel='noopener noreferrer' class='btn-ghost' style='display:inline-block;text-decoration:none'>Visit creator profile ↗</a></div>"+
+    "</section>"+
+    "<section style='margin:18px 0;padding:16px;border:1px solid var(--steel);border-radius:14px;background:var(--ice)'>" +
+      "<span class='badge' style='background:var(--teal);color:#fff'>NEW · DIGITRAVEL SERVICE DESK</span>" +
+      "<h3 style='margin:10px 0 6px;color:var(--ink)'>Plan your next trip with one simple request</h3>" +
+      "<p style='font-size:13px;color:var(--slate);line-height:1.65;margin:0 0 10px'>New enquiry forms are available across Flights, Railways, Buses, Hotels, Holiday Packages, Visa Assistance and trip-planning tools.</p>" +
+      "<div class='dt-popup-list'>" +
+        "<div class='dt-popup-item'><span>✈️</span><span><strong>Flight Fare Watch:</strong> Save your route, travel date, passenger count and target fare on this device.</span></div>" +
+        "<div class='dt-popup-item'><span>🚆</span><span><strong>Rail, bus and hotel requests:</strong> Share your route, dates, group size and budget.</span></div>" +
+        "<div class='dt-popup-item'><span>🏖️</span><span><strong>Holiday and visa assistance:</strong> Prepare an enquiry to send to DigiTravel on WhatsApp.</span></div>" +
+      "</div>" +
+      "<p style='font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px'>Please note: These are enquiry and planning tools, not confirmed bookings or live price alerts. Saved requests stay in your browser. WhatsApp opens a prepared message that you must send yourself. Live availability and automatic alerts are not connected yet.</p>" +
+      "<div class='dt-popup-actions'><button type='button' class='btn-primary' onclick='closeDigiPopup();window.scrollTo({top:0,behavior:&quot;smooth&quot;})'>Explore DigiTravel services</button></div>" +
     "</section>"+
     "<p><strong>Offer clean-up and verification notes</strong></p>"+
     "<p style='font-size:13px;color:var(--slate);line-height:1.65'>No currently listed offer had expired as of 19 November. The Via Digital E-Visa service card was removed from the public-offer area because its source was a private promotional email, not a publicly verifiable offer page. Air India’s current USA sale was not added: its live page requires a promo code but does not expose the exact code in the current terms, while older cached information conflicts on the benefit and expiry. No Amazon Pay travel promotion was added without current public official terms.</p>"+
