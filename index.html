@@ -2092,6 +2092,72 @@ function travelOffersBlock(title, subtitle, offers){
   </section>`;
 }
 
+function flightAlertPanel(){
+  return `<section class="card" style="padding:20px;margin:0 0 24px;border:2px solid rgba(13,115,119,.28);background:linear-gradient(135deg,var(--white),var(--ice))">
+    <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+      <div style="font-size:30px">🔔</div>
+      <div style="flex:1;min-width:220px">
+        <div class="sec-eyebrow">DigiTravel Fare Watch</div>
+        <h3 style="font-family:var(--font-d);font-size:22px;margin:0 0 5px">Get notified when fares drop</h3>
+        <p style="font-size:13px;color:var(--slate);line-height:1.6">Set your route, date and target fare. Your watch request will be saved in this browser. Automatic live fare checks and remote WhatsApp/email alerts require a flight-data provider and notification service, which are not connected yet.</p>
+      </div>
+    </div>
+    <form id="dt-flight-alert-form" onsubmit="saveFlightAlert(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px">
+      <label><span class="field-lbl">From</span><input class="field" id="dt-alert-from" value="Bengaluru (BLR)" required maxlength="80"></label>
+      <label><span class="field-lbl">To</span><input class="field" id="dt-alert-to" value="Varanasi (VNS)" required maxlength="80"></label>
+      <label><span class="field-lbl">Travel date</span><input class="field" id="dt-alert-date" type="date" min="${new Date().toISOString().slice(0,10)}" value="2026-12-13" required></label>
+      <label><span class="field-lbl">Passengers</span><input class="field" id="dt-alert-pax" type="number" min="1" max="9" value="2" required></label>
+      <label><span class="field-lbl">Target fare / person (₹)</span><input class="field" id="dt-alert-price" type="number" min="1" step="100" value="8000" required></label>
+      <label style="display:flex;align-items:end"><button class="btn-primary" type="submit" style="width:100%;padding:12px">＋ Save fare watch</button></label>
+    </form>
+    <div id="dt-flight-alert-status" aria-live="polite" style="font-size:12px;color:var(--slate);margin-top:12px"></div>
+    <div id="dt-flight-alert-list" style="margin-top:8px"></div>
+  </section>`;
+}
+function saveFlightAlert(event){
+  event.preventDefault();
+  const alertData={
+    id:'fa-'+Date.now(),
+    from:document.getElementById('dt-alert-from').value.trim(),
+    to:document.getElementById('dt-alert-to').value.trim(),
+    date:document.getElementById('dt-alert-date').value,
+    passengers:Number(document.getElementById('dt-alert-pax').value),
+    targetPerPerson:Number(document.getElementById('dt-alert-price').value),
+    createdAt:new Date().toISOString()
+  };
+  if(!alertData.from||!alertData.to||!alertData.date||alertData.passengers<1||alertData.targetPerPerson<1){
+    document.getElementById('dt-flight-alert-status').textContent='Please complete all fields with valid values.';
+    return;
+  }
+  try{
+    const saved=JSON.parse(localStorage.getItem('digitravel_flight_alerts')||'[]');
+    saved.unshift(alertData);
+    localStorage.setItem('digitravel_flight_alerts',JSON.stringify(saved.slice(0,20)));
+    document.getElementById('dt-flight-alert-status').textContent='Fare watch saved on this device. Live fare monitoring and remote notifications are not active yet because DigiTravel is not connected to a flight API and alert backend.';
+    renderFlightAlerts();
+    if('Notification' in window && Notification.permission==='default'){
+      Notification.requestPermission().catch(()=>{});
+    }
+  }catch(error){
+    document.getElementById('dt-flight-alert-status').textContent='Could not save this fare watch in the browser. Check browser storage settings.';
+  }
+}
+function renderFlightAlerts(){
+  const root=document.getElementById('dt-flight-alert-list');
+  if(!root)return;
+  let alerts=[];
+  try{alerts=JSON.parse(localStorage.getItem('digitravel_flight_alerts')||'[]');}catch(e){}
+  if(!alerts.length){root.innerHTML='';return;}
+  root.innerHTML='<div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px">Saved on this device</div>'+
+    alerts.map(a=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--steel);font-size:12px"><span><strong>'+escapeRailHTML(a.from)+' → '+escapeRailHTML(a.to)+'</strong> · '+escapeRailHTML(a.date)+' · '+a.passengers+' pax · target ₹'+Number(a.targetPerPerson).toLocaleString('en-IN')+'/person</span><button type="button" class="btn-ghost btn-sm" onclick="removeFlightAlert(\''+a.id+'\')">Remove</button></div>').join('');
+}
+function removeFlightAlert(id){
+  try{
+    const alerts=JSON.parse(localStorage.getItem('digitravel_flight_alerts')||'[]').filter(a=>a.id!==id);
+    localStorage.setItem('digitravel_flight_alerts',JSON.stringify(alerts));
+  }catch(e){}
+  renderFlightAlerts();
+}
 function sectionAir(){
   const currentAirOffers = travelOffersBlock('✈️ Current Flight Offers','UPI, senior-citizen and eligible SBI/Tata card EMI offers. Review route, passenger and card conditions.',[
     {best:true,tag:'Via.com · Domestic Flights',valid:'Book by 31 Dec 2026',title:'Up to ₹5,000 OFF with UPI',detail:'Use VIAUPI on domestic flight bookings. UPI payment is required; no blackout dates are listed.',code:'VIAUPI',url:'https://in.via.com/offers/viaupi',sourceUrl:'https://in.via.com/offers/viaupi',checked:'19 Nov 2026',note:'The live page banner shows a 9 Jan 2026 start date, while the terms say 8 Sep 2025. Both state 31 Dec 2026 as the end date.',terms:[{label:'Benefit',value:'Up to ₹5,000 off domestic flight bookings.'},{label:'Eligibility / payment',value:'UPI payment only. Applicable on Via.com website, app and mobile site.'},{label:'Minimum booking value',value:'Not stated on the official offer page.'},{label:'Booking validity',value:'Banner: 9 Jan–31 Dec 2026. Terms: 8 Sep 2025–31 Dec 2026. The published start dates differ; the end date is 31 Dec 2026.'},{label:'Travel validity',value:'Anytime. No blackout dates are listed.'},{label:'Exclusions / conditions',value:'Full payment required; part payments excluded. Partial or full cancellation voids the discount. Normal cancellation and rescheduling fees and fare differences apply. Multiple uses are allowed during the offer period.'}]},
@@ -2099,6 +2165,7 @@ function sectionAir(){
     {best:true,tag:'Air India · SBI/Tata Credit Card EMI',valid:'Book by 7 Dec 2026',title:'12% OFF with SBICEMI · up to ₹10,000',detail:'Eligible SBI/Tata credit-card EMI transactions of 3 months or more. Domestic and international caps and minimum spends differ.',code:'SBICEMI',url:'https://www.airindia.com/en-in/book-flights/',sourceUrl:'https://www.airindia.com/in/en/book/exclusive-deals/sbicardbank-EMI-discount-offer.html',checked:'19 Nov 2026',note:'Only specific SBI/Tata card BINs qualify. Check the eligible card and discount shown before payment.',terms:[{label:'Benefit',value:'Flat 12% off base fare. Domestic: maximum ₹2,000 per PNR. International: maximum ₹10,000 per PNR.'},{label:'Eligibility / payment',value:'Legal residents of India with eligible SBI/Tata Credit Cards; Credit Card EMI tenure of 3 months or more. Only specific BINs qualify. Business, commercial and corporate cards are excluded.'},{label:'Minimum booking value',value:'₹5,000 for domestic flights; ₹25,000 for international flights.'},{label:'Booking validity',value:'9 Oct 2026 through 7 Dec 2026.'},{label:'Travel validity',value:'Not separately stated on the official offer page.'},{label:'Exclusions / conditions',value:'Air India website/app only; Air India-operated flights only; base fare only; multi-city bookings excluded; reward-points part/full payment excluded; bookings with infants excluded; one use per customer per month; single transaction only; cannot be combined with other offers; payment must be in INR. Corporate, Paytm, Cashback and RuPay credit-card transactions via UPI are excluded.'}]}
   ]);
   return sectionHeader('cmp-air','✈️','Flights','Search flights, compare airlines and booking platforms.')
+    + flightAlertPanel()
     + currentAirOffers
     + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:44px">
     ${BKPLAT.flights.map(p=>`
