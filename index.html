@@ -2597,7 +2597,12 @@ function travelPopupShow({festival=false,icon='🧭',title='',subtitle='',messag
 }
 function travelPopupStorageGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
 function travelPopupStorageSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
-function showDailyTravelGreeting(){ /* Daily greeting popup retired. */ }
+function showDailyTravelGreeting(){
+  const now=new Date(),hour=now.getHours(),dateKey=travelLocalDateKey(now);
+  const greeting=hour>=5&&hour<12?'Good Morning':hour>=12&&hour<17?'Good Afternoon':'Good Evening';
+  travelPopupStorageSet('digitravel_daily_popup_seen',dateKey);
+  travelPopupShow({icon:hour>=17||hour<5?'🌙':'🧭',title:greeting+', Traveller!',subtitle:'Your daily travel desk · '+now.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'short',year:'numeric'}),message:'Make your next Indian journey easier with DigiTravel. Here are a few useful things to explore today:',items:[{icon:'🗺️',text:'Explore destinations, states and hidden gems across India.'},{icon:'🚆',text:'Prepare your rail journey and verify schedules on official railway sources.'},{icon:'💰',text:'Estimate your trip budget and split group expenses.'}]});
+}
 function initDailyTravelPopup(){
   const today=travelLocalDateKey();
   const diwaliKey='digitravel_diwali_2026_seen';
@@ -2839,7 +2844,7 @@ setTimeout(showDailyDigiAnnouncement,900);
  </div></div>
 <script id="digicafe-template-promo-script">
 function closeDigiCafeTemplatePromo(){const el=document.getElementById('digicafe-template-promo');if(el)el.classList.remove('open');try{sessionStorage.setItem('dctp-dismissed','1')}catch(e){}}
-(function(){function launch(){let dismissed=false;try{dismissed=sessionStorage.getItem('dctp-dismissed')==='1'}catch(e){}if(!dismissed){setTimeout(()=>document.getElementById('digicafe-template-promo')?.classList.add('open'),900)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch);else launch();})();
+(function(){function launch(){let dismissed=false;try{dismissed=sessionStorage.getItem('dctp-dismissed')==='1'}catch(e){}if(dismissed)return;const showWhenFree=()=>{let oldOpen=false;try{oldOpen=!!document.querySelector('#dt-popup-backdrop.show')}catch(e){}if(oldOpen){setTimeout(showWhenFree,700);return}document.getElementById('digicafe-template-promo')?.classList.add('open')};setTimeout(showWhenFree,1200)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch);else launch();})();
 </script>
 </body>
 </html>
