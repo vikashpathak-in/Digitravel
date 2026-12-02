@@ -397,36 +397,8 @@ footer { background:var(--navy2); color:rgba(255,255,255,.72); padding:44px 24px
 <meta name="twitter:card" content="summary">
 
 
-<style id="digitravel-home-banner-style">.digitravel-home-banner{width:min(100% - 32px,1440px);margin:18px auto 22px;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(16,47,85,.14)}.digitravel-home-banner img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover}@media(max-width:640px){.digitravel-home-banner{width:calc(100% - 20px);margin:10px auto 14px;border-radius:12px}.digitravel-home-banner img{min-height:180px;object-fit:cover;object-position:left center}}</style>
-<style id="digitravel-slideshow-style">
- .digitravel-slideshow{position:relative;width:min(100% - 32px,1440px);margin:18px auto 22px;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(16,47,85,.16);background:#073b68;isolation:isolate}
- .digitravel-slides{position:relative;aspect-ratio:20/7;min-height:210px}
- .digitravel-slide{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .65s ease;pointer-events:none}
- .digitravel-slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
- .digitravel-slide img{display:block;width:100%;height:100%;object-fit:cover}
- .digitravel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(8,20,38,.5);color:#fff;font-size:20px;cursor:pointer;z-index:2}
- .digitravel-prev{left:16px}.digitravel-next{right:16px}
- .digitravel-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
- .digitravel-dot{width:10px;height:10px;padding:0;border:1px solid #fff;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
- .digitravel-dot.is-active{width:25px;border-radius:8px;background:#fff}
- .digitravel-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
- @media(max-width:640px){.digitravel-slideshow{width:calc(100% - 20px);margin:10px auto 14px;border-radius:12px}.digitravel-slides{aspect-ratio:4/3;min-height:190px}.digitravel-slide img{object-fit:cover}.digitravel-arrow{width:34px;height:34px;font-size:16px}.digitravel-prev{left:8px}.digitravel-next{right:8px}}
- @media(prefers-reduced-motion:reduce){.digitravel-slide{transition:none}}
- </style>
 </head>
 <body>
-<!-- DigiTravel branded homepage banner -->
-<section class="digitravel-home-banner digitravel-slideshow" aria-label="DigiTravel featured services" aria-roledescription="carousel">
- <div class="digitravel-slides">
-  <a class="digitravel-slide is-active" href="#services" aria-label="Plan Your Journey Better"><img src="assets/digitravel-slideshow-1.svg" alt="DigiTravel: Plan Your Journey Better. Explore train options and plan your route" fetchpriority="high"><span class="digitravel-sr">Plan Your Journey Better</span></a>
-  <a class="digitravel-slide" href="#services" aria-label="Discover Your Next Getaway"><img src="assets/digitravel-slideshow-2.svg" alt="DigiTravel: Discover Your Next Getaway. Ideas and planning support for holidays" loading="lazy"><span class="digitravel-sr">Discover Your Next Getaway</span></a>
-  <a class="digitravel-slide" href="#contact" aria-label="Travel With a Clear Plan"><img src="assets/digitravel-slideshow-3.svg" alt="DigiTravel: Travel With a Clear Plan. Organise dates, stays and travel connections" loading="lazy"><span class="digitravel-sr">Travel With a Clear Plan</span></a>
- </div>
- <button class="digitravel-arrow digitravel-prev" type="button" aria-label="Previous slide">&#10094;</button><button class="digitravel-arrow digitravel-next" type="button" aria-label="Next slide">&#10095;</button>
- <div class="digitravel-dots" aria-label="Choose slide"><button type="button" class="digitravel-dot is-active" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="digitravel-dot" aria-label="Show slide 2" aria-current="false"></button><button type="button" class="digitravel-dot" aria-label="Show slide 3" aria-current="false"></button></div>
- <span class="digitravel-sr" aria-live="polite">Plan Your Journey Better</span></section>
-
-
 <!-- Daily greeting and festival popup -->
 <div id="dt-popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="dt-popup-title" onclick="if(event.target===this)closeTravelPopup()">
   <div class="dt-popup" id="dt-popup-card">
@@ -2855,8 +2827,5 @@ setTimeout(showDailyDigiAnnouncement,900);
 </footer>
 
 
-<script id="digitravel-slideshow-script">
- (()=>{const root=document.querySelector('.digitravel-slideshow');if(!root)return;const slides=[...root.querySelectorAll('.digitravel-slide')],dots=[...root.querySelectorAll('.digitravel-dot')];let index=0,timer=null;const show=n=>{index=(n+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle('is-active',i===index));dots.forEach((el,i)=>{el.classList.toggle('is-active',i===index);el.setAttribute('aria-current',i===index?'true':'false')})};const stop=()=>{if(timer)clearInterval(timer);timer=null};const start=()=>{stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(index+1),5000)};root.querySelector('.digitravel-prev').addEventListener('click',()=>{show(index-1);start()});root.querySelector('.digitravel-next').addEventListener('click',()=>{show(index+1);start()});dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start()}));root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);root.addEventListener('focusin',stop);root.addEventListener('focusout',start);let touchX=0;root.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});root.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45){show(index+(dx<0?1:-1));start()}},{passive:true});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());start()})();
- </script>
 </body>
 </html>
