@@ -2454,63 +2454,53 @@ function sectionHoliday(){
     {best:true,tag:'Thomas Cook · Asia BOGO',valid:'Offer validity shown through 31 Dec 2026',title:'Buy 1 Get 1 Free on selected holiday packages',detail:'Pay for one traveller and the eligible companion travels free on selected Asia packages. Eligibility and departure availability depend on the selected package.',url:'https://www.thomascook.in/holidays/bogo-tour-packages',sourceUrl:'https://www.thomascook.in/holiday-offers',checked:'18 Nov 2026',note:'No coupon code is shown. The offer listing gives 31 Dec 2026 as the validity date; the selected package page controls the actual booking window and departure availability.',terms:[{label:'Benefit',value:'One eligible companion travels free under the selected Buy 1 Get 1 package offer.'},{label:'Eligibility',value:'One paying traveller and one eligible companion under the selected package. The current public offer listing does not publish further age, occupancy or passenger restrictions.'},{label:'Payment method',value:'No specific payment method is stated.'},{label:'Minimum booking',value:'Not stated separately; the offer is attached to selected Buy 1 Get 1 packages.'},{label:'Booking validity',value:'Thomas Cook’s holiday-offers listing shows validity through 31 Dec 2026. The selected package page controls the booking window.'},{label:'Travel validity',value:'The public listing does not specify a universal travel window; package-specific departure dates and availability apply.'},{label:'Exclusions / conditions',value:'The public offer listing does not publish a universal inclusion/exclusion list. Airfare, visa, insurance, taxes, hotel occupancy, blackout dates and cancellation terms vary by package; confirm the selected package itinerary and final price before paying.'}]},
     {tag:'Thomas Cook · Lakshadweep',valid:'Till 29 Dec 2026',title:'₹20,000 OFF per adult and child',detail:'Use LK20000 for the stated ₹20,000 discount on specific Lakshadweep departures.',code:'LK20000',url:'https://www.thomascook.in/holiday-offers',sourceUrl:'https://www.thomascook.in/holiday-offers',checked:'18 Nov 2026',note:'The official listing restricts this offer to specific departures. It does not publish the qualifying departure list or full checkout conditions.',terms:[{label:'Benefit',value:'₹20,000 discount per adult and per child on specific Lakshadweep departures.'},{label:'Eligible customers',value:'Customers booking a qualifying Lakshadweep departure; the offer is limited to specific departures.'},{label:'Payment method',value:'Not stated on the offer listing.'},{label:'Minimum booking value',value:'Not stated.'},{label:'Booking / travel validity',value:'Offer listing shows validity through 29 Dec 2026. It does not clarify whether this is the booking deadline or departure deadline; confirm with Thomas Cook.'},{label:'Exclusions / conditions',value:'Qualifying departure dates, passenger age slabs, package inclusions, blackout dates, taxes and cancellation terms are not published on the listing. Confirm the exact package and final price before payment.'}]}
   ]);
-  const viaPilgrimagePackages = [
-    {name:'Ayodhya Standard Package',price:9979,days:3,nights:2,start:'1 Oct 2026',end:'20 Dec 2026',level:'Standard',places:'Ayodhya'},
-    {name:'Varanasi Standard Package',price:10049,days:3,nights:2,start:'1 Oct 2026',end:'20 Dec 2026',level:'Standard',places:'Varanasi'},
-    {name:'Varanasi 3-Star Package',price:12127,days:3,nights:2,start:'1 Oct 2026',end:'20 Dec 2026',level:'3 Star',places:'Varanasi'},
-    {name:'Ayodhya 3-Star Package',price:13168,days:3,nights:2,start:'1 Oct 2026',end:'20 Dec 2026',level:'3 Star',places:'Ayodhya'},
-    {name:'Amazing Varanasi and Prayagraj',price:14137,days:4,nights:3,start:'1 Oct 2026',end:'20 Dec 2026',level:'Standard',places:'Varanasi · Prayagraj'},
-    {name:'Amazing Varanasi and Prayagraj',price:14969,days:4,nights:3,start:'1 Oct 2026',end:'20 Dec 2026',level:'Deluxe',places:'Varanasi · Prayagraj'},
-    {name:'Varanasi and Ayodhya',price:15316,days:4,nights:3,start:'1 Oct 2026',end:'20 Dec 2026',level:'Standard',places:'Varanasi · Ayodhya'},
-    {name:'Varanasi and Ayodhya',price:16008,days:4,nights:3,start:'1 Oct 2026',end:'20 Dec 2026',level:'Deluxe',places:'Varanasi · Ayodhya'},
-    {name:'Srinagar and Pahalgam with Gulmarg Excursion',price:17100,days:6,nights:5,start:'15 Mar 2026',end:'15 Dec 2026',level:'3 Star',places:'Srinagar · Pahalgam · Gulmarg',category:'Kashmir'},
-    {name:'Amazing Varanasi and Prayagraj',price:18712,days:4,nights:3,start:'1 Oct 2026',end:'20 Dec 2026',level:'3 Star',places:'Varanasi · Prayagraj'},
-    {name:'Varanasi, Prayagraj and Ayodhya',price:20166,days:5,nights:4,start:'1 Oct 2026',end:'20 Dec 2026',level:'Standard',places:'Varanasi · Prayagraj · Ayodhya'},
-    {name:'Varanasi, Prayagraj and Ayodhya',price:21552,days:5,nights:4,start:'1 Oct 2026',end:'20 Dec 2026',level:'Deluxe',places:'Varanasi · Prayagraj · Ayodhya'},
-    {name:'Varanasi, Ayodhya and Prayagraj',price:25018,days:6,nights:5,start:'1 Oct 2026',end:'20 Dec 2026',level:'Standard',places:'Varanasi · Ayodhya · Prayagraj'},
-    {name:'Varanasi, Prayagraj and Ayodhya',price:26045,days:5,nights:4,start:'1 Oct 2026',end:'20 Dec 2026',level:'Deluxe',places:'Varanasi · Prayagraj · Ayodhya'},
-    {name:'Varanasi, Ayodhya and Prayagraj',price:26542,days:6,nights:5,start:'1 Oct 2026',end:'20 Dec 2026',level:'Deluxe',places:'Varanasi · Ayodhya · Prayagraj'},
-    {name:'Varanasi, Ayodhya and Prayagraj',price:32917,days:6,nights:5,start:'1 Oct 2026',end:'20 Dec 2026',level:'3 Star',places:'Varanasi · Ayodhya · Prayagraj'},
-    {name:'Madurai, Rameshwaram, Kanyakumari and Trivandrum',price:36360,days:6,nights:5,start:'1 Oct 2026',end:'31 Mar 2027',level:'3 Star Super Deluxe',places:'Madurai · Rameshwaram · Kanyakumari · Trivandrum'},
-    {name:'Mathura Premium Package',price:55717,days:6,nights:5,start:'24 Jun 2026',end:'31 Mar 2027',level:'Premium',places:'Mathura'},
-    {name:'Mathura Luxury Package',price:54621,days:5,nights:4,start:'24 Jun 2026',end:'31 Mar 2027',level:'Luxury',places:'Mathura'}
+  const pilgrimageCities = ['Agartala','Agra','Ahmedabad','Aizawl','Ajmer','Amritsar','Bengaluru','Bhopal','Bhubaneswar','Chandigarh','Chennai','Coimbatore','Dehradun','Delhi','Dharamshala','Dispur / Guwahati','Gaya','Goa','Gurugram','Guwahati','Hyderabad','Imphal','Indore','Jaipur','Jammu','Kanpur','Kochi','Kolkata','Kozhikode','Lucknow','Madurai','Mumbai','Mysuru','Nagpur','Nashik','Patna','Puducherry','Pune','Raipur','Ranchi','Shillong','Shimla','Srinagar','Surat','Thiruvananthapuram','Tirupati','Udaipur','Varanasi','Vijayawada','Visakhapatnam'];
+  const pilgrimagePackages = [
+    {name:'Varanasi Kashi Darshan',route:'Varanasi · Kashi Vishwanath · Ganga Ghats',duration:'2 days / 1 night',price:'₹3,999',basis:'Advertised ground package; travel to Varanasi extra',source:'Kashi Rides',url:'https://kashirides.com/'},
+    {name:'Varanasi + Sarnath',route:'Kashi Vishwanath · Ganga Ghats · Sarnath',duration:'3 days / 2 nights',price:'₹6,499',basis:'Advertised ground package; travel to Varanasi extra',source:'Kashi Rides',url:'https://kashirides.com/'},
+    {name:'Ayodhya + Varanasi + Prayagraj',route:'Ram Mandir · Kashi Vishwanath · Triveni Sangam',duration:'3 nights / 4 days',price:'₹8,499',basis:'Advertised group-tour starting rate; confirm group size and inclusions',source:'TripMyAyodhya',url:'https://tripmyayodhya.com/'},
+    {name:'Kashi + Prayagraj',route:'Varanasi · Prayagraj · Triveni Sangam',duration:'4 nights / 5 days',price:'₹9,775',basis:'Advertised rate for groups of 10+; ground package',source:'Swastik Holiday',url:'https://swastikholiday.com/'},
+    {name:'Kashi + Ayodhya + Prayagraj',route:'Varanasi · Ayodhya · Prayagraj',duration:'4 nights / 5 days',price:'₹10,950',basis:'Advertised rate for groups of 10+; ground package',source:'Swastik Holiday',url:'https://swastikholiday.com/'},
+    {name:'Varanasi + Gaya + Prayagraj',route:'Kashi · Bodh Gaya · Prayagraj',duration:'4 days',price:'₹12,499',basis:'Advertised ground package; travel to starting city extra',source:'Kashi Rides',url:'https://kashirides.com/'},
+    {name:'Mathura + Vrindavan',route:'Shri Krishna Janmabhoomi · Banke Bihari · Prem Mandir · Govardhan',duration:'Custom 2–4 day plan',price:'Request quote',basis:'Price depends on hotel, local transport and group size',source:'DigiTravel enquiry',url:''},
+    {name:'Rameswaram + Madurai + Kanyakumari',route:'Ramanathaswamy Temple · Meenakshi Temple · Vivekananda Rock',duration:'Custom 4–6 day plan',price:'Request quote',basis:'Price depends on departure city and rail/air availability',source:'DigiTravel enquiry',url:''},
+    {name:'Tirupati Balaji Darshan',route:'Tirumala · Tirupati · Sri Kalahasti optional',duration:'Custom 2–3 day plan',price:'Request quote',basis:'Darshan slot, transport and accommodation subject to availability',source:'DigiTravel enquiry',url:''},
+    {name:'Char Dham Yatra',route:'Yamunotri · Gangotri · Kedarnath · Badrinath',duration:'Custom 10–12 day plan',price:'Request quote',basis:'Seasonal route; permits, weather and road conditions apply',source:'DigiTravel enquiry',url:''}
   ];
-  const viaPilgrimageBlock = `
-    <section style="margin:26px 0 30px" aria-label="Via.com pilgrimage holiday packages">
+  const pilgrimageBlock = `
+    <section style="margin:26px 0 30px" aria-label="DigiTravel pilgrimage packages">
       <div style="background:linear-gradient(120deg,#172554,#0D7377);color:#fff;border-radius:16px;padding:22px;margin-bottom:16px">
-        <span class="badge" style="background:#F97316;color:#fff">Via.com · Shared package listings</span>
-        <h2 style="font-family:var(--font-d);font-size:clamp(24px,4vw,34px);margin:10px 0 6px">🙏 Pilgrimage & Spiritual Holidays</h2>
-        <p style="font-size:13px;opacity:.9">Explore Ayodhya, Varanasi, Prayagraj, Mathura and South India temple circuits, plus a Kashmir holiday option.</p>
-        <p style="font-size:11px;opacity:.78;margin-top:8px">Listed travel windows and prices are reproduced from the Via app share details supplied for this listing. Price basis, passenger count, inclusions and hotel allocation were not specified.</p>
+        <span class="badge" style="background:#F97316;color:#fff">DigiTravel · India-wide departures</span>
+        <h2 style="font-family:var(--font-d);font-size:clamp(24px,4vw,34px);margin:10px 0 6px">🙏 Pilgrimage & Spiritual Tour Packages</h2>
+        <p style="font-size:13px;opacity:.92">Choose your departure city anywhere in India. We will help compare train, flight and road options and arrange the destination-side tour.</p>
+        <p style="font-size:11px;opacity:.8;margin-top:8px">Starting prices below are advertised ground-package benchmarks from tour operators, not confirmed live fares. Intercity travel from your selected city is quoted separately unless explicitly included.</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px">
-        <span class="pill">19 package options</span><span class="pill">2–6 days</span><span class="pill">From ₹9,979</span>
+      <div class="card" style="padding:16px;margin-bottom:16px">
+        <label for="pilgrimage-origin" style="display:block;font-weight:900;margin-bottom:8px">Your departure city</label>
+        <select id="pilgrimage-origin" style="width:100%;max-width:440px;padding:12px;border:1px solid var(--steel);border-radius:9px;background:var(--white);color:var(--ink);font:inherit">
+          <option value="">Select your city</option>
+          ${pilgrimageCities.map(c=>`<option value="${c}">${c}</option>`).join('')}
+        </select>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Don't see your city? Choose the nearest major city or send us your exact location in the enquiry.</div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px">
-        ${viaPilgrimagePackages.map((p,i)=>`
-          <article class="card" style="padding:17px;display:flex;flex-direction:column;gap:9px;border-top:3px solid ${p.category==='Kashmir'?'#0D7377':'var(--saffron)'}">
-            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-              <span class="badge" style="background:var(--ice);color:var(--navy)">${p.level}</span>
-              <span style="font-size:10px;color:var(--muted)">Via.com listing</span>
-            </div>
+        ${pilgrimagePackages.map((p,i)=>`
+          <article class="card" style="padding:17px;display:flex;flex-direction:column;gap:9px;border-top:3px solid var(--saffron)">
+            <span class="badge" style="background:var(--ice);color:var(--navy);width:max-content">DigiTravel curated</span>
             <h3 style="font-size:16px;font-weight:900;line-height:1.35">${p.name}</h3>
-            <div style="font-size:12px;color:var(--slate)">📍 ${p.places}</div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--slate)">
-              <span>🗓️ ${p.days} days / ${p.nights} nights</span>
-              <span>Travel: ${p.start} – ${p.end}</span>
-            </div>
-            <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--steel)">
-              <div style="font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase">Listed package price</div>
-              <div style="font-size:25px;font-weight:900;color:var(--saffron)">₹${p.price.toLocaleString('en-IN')}</div>
-              <div style="font-size:10px;color:var(--muted);margin:3px 0 11px">Price basis and inclusions to be confirmed with Via.com</div>
-              <a href="https://in.via.com/mobile/app_download?v=t&country_code=IN" target="_blank" rel="noopener noreferrer" style="display:block">
-                <button type="button" class="btn-primary" style="width:100%">Check package with Via.com ↗</button>
-              </a>
+            <div style="font-size:12px;color:var(--slate)">📍 ${p.route}</div>
+            <div style="font-size:12px;color:var(--slate)">🗓️ ${p.duration}</div>
+            <div style="margin-top:auto;padding-top:9px;border-top:1px solid var(--steel)">
+              <div style="font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase">Starting ground-package price</div>
+              <div style="font-size:25px;font-weight:900;color:var(--saffron)">${p.price}<span style="font-size:11px;color:var(--muted);font-weight:600">${p.price==='Request quote'?'':' / person*'}</span></div>
+              <div style="font-size:10px;color:var(--muted);margin:3px 0 10px">${p.basis}</div>
+              <button type="button" class="btn-primary" style="width:100%" onclick="(function(){const c=document.getElementById('pilgrimage-origin');const city=c&&c.value?c.value:'Not selected';const msg='Hello DigiTravel, I am interested in the '+${JSON.stringify(p.name)}+' package. My departure city is '+city+'. Please share the cheapest complete price including travel from my city, itinerary, inclusions and available dates.';window.open('https://wa.me/918539979271?text='+encodeURIComponent(msg),'_blank');})()">Get best price from my city ↗</button>
+              ${p.url?`<div style="font-size:10px;margin-top:8px">Price reference: <a href="${p.url}" target="_blank" rel="noopener noreferrer" style="color:var(--navy);text-decoration:underline">${p.source}</a></div>`:''}
             </div>
           </article>`).join('')}
       </div>
       <div style="background:var(--ice);border:1px solid var(--steel);border-radius:12px;padding:14px;margin-top:14px;font-size:12px;color:var(--slate);line-height:1.65">
-        <strong style="color:var(--ink)">Before booking:</strong> These are supplier-shared package prices, not live quotes or confirmed reservations. Confirm the current departure date, availability, number of travellers, per-person or total price basis, hotel category, meals, transfers, sightseeing, taxes, cancellation terms and final payable amount directly with Via.com. Most Uttar Pradesh package windows end on 20 Dec 2026; the Srinagar–Pahalgam listing ends on 15 Dec 2026.
+        <strong style="color:var(--ink)">Transparent pricing:</strong> *Ground-package prices are indicative public advertisements checked on 4 Dec 2026. They may have minimum group sizes, occupancy conditions, limited dates or exclusions. Train/flight tickets from your selected departure city, taxes and optional activities are not assumed included. DigiTravel will confirm the full price and availability before you book. These are curated enquiries, not confirmed bookings or guaranteed rates.
       </div>
     </section>`;
 
@@ -2600,7 +2590,7 @@ function sectionHoliday(){
   return sectionHeader('cmp-holiday','🎒','Holiday Packages','Explore curated packages and compare established tour operators.')
     + serviceRequestPanel('holidays','Holiday Packages','Request a customised holiday plan with your destination, dates, group size and total budget.')
     + currentHolidayOffers
-    + viaPilgrimageBlock
+    + pilgrimageBlock
     + featuredKerala
     + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
     ${BKPLAT.packages.map(p=>`
