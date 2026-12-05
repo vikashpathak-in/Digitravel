@@ -428,11 +428,12 @@ footer { background:var(--navy2); color:rgba(255,255,255,.72); padding:44px 24px
       <button class="nav-btn" onclick="nav('calendar')">📅 Travel Calendar</button>
       <button class="nav-btn" onclick="nav('compare')">🔗 Compare</button>
       <button class="btn-dark" onclick="toggleDark()" id="dkBtn">🌙</button>
-      <button class="nav-btn-cta" onclick="openSearch()">🔍 Search</button>
+      <a class="nav-btn-cta" href="booking.html">🧭 Book & Compare</a><button class="nav-btn-cta" onclick="openSearch()">🔍 Search</button>
     </div>
     <button class="ham" onclick="toggleMenu()">☰</button>
   </div>
   <div id="mob-menu">
+     <a href="booking.html" style="display:block;background:#f97316;color:#fff;text-decoration:none;border-radius:9px;padding:11px 13px;margin:8px 0 10px;font-weight:800">🧭 Book & Compare Flights, Trains, Buses & Hotels ↗</a>
     <button onclick="nav('home');closeMob()">🏠 Home</button>
     <button onclick="nav('states');closeMob()">🗺️ States & UTs</button>
     <button onclick="nav('destinations');closeMob()">📍 Destinations</button>
