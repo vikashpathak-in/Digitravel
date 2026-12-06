@@ -704,21 +704,16 @@ footer{border-radius:24px 24px 0 0}
 
       <!-- ViaWorld-style floating search card -->
       <div class="hero-search-card dt-home-search">
-        <div class="hsc-tabs dt-home-tabs" aria-label="Plan your journey">
-          <button class="hsc-tab act" onclick="dtHomeTab('planner',this)">🗺️ Plan a trip</button>
-          <button class="hsc-tab" onclick="dtHomeTab('flight',this)">✈ Flights</button>
+        <div class="hsc-tabs dt-home-tabs" aria-label="Travel services">
+          <button class="hsc-tab act" onclick="dtHomeTab('flight',this)">✈ Flights</button>
           <button class="hsc-tab" onclick="dtHomeTab('train',this)">🚆 Trains</button>
-          <button class="hsc-tab" onclick="dtHomeTab('bus',this)">🚌 Buses</button>
+          <button class="hsc-tab" onclick="dtHomeTab('holiday',this)">🏖 Holidays</button>
           <button class="hsc-tab" onclick="dtHomeTab('hotel',this)">🏨 Hotels</button>
         </div>
-        <div id="dt-home-planner" class="dt-home-pane">
-          <div class="hsc-fields"><div class="hsc-field"><div class="hsc-label">📍 Starting city</div><span class="hsc-icon">🏠</span><input class="hsc-input" id="hsc-from" placeholder="Bengaluru" value="Bengaluru"/></div><div class="hsc-field"><div class="hsc-label">🎯 Where do you want to go?</div><span class="hsc-icon">📌</span><input class="hsc-input" id="hsc-dest" placeholder="Goa, Coorg, Jaipur, Varanasi..."/></div><button class="hsc-btn" onclick="launchPlanner()">Plan My Trip →</button></div>
-          <div class="dt-home-popular"><span>Popular:</span><button onclick="quickPlan('Coorg')">☕ Coorg</button><button onclick="quickPlan('Goa')">🏖️ Goa</button><button onclick="quickPlan('Tirupati')">🛕 Tirupati</button><button onclick="quickPlan('Munnar')">🌿 Munnar</button><button onclick="quickPlan('Jaipur')">🏰 Jaipur</button></div>
-        </div>
-        <div id="dt-home-flight" class="dt-home-pane" hidden><div class="dt-home-fields"><label>From<input id="dt-flight-from" placeholder="Bengaluru"></label><label>To<input id="dt-flight-to" placeholder="Delhi"></label><label>Departure<input id="dt-flight-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('flight')">Search Flights ↗</button></div><p class="dt-home-hint">Compare options with trusted flight providers.</p></div>
-        <div id="dt-home-train" class="dt-home-pane" hidden><div class="dt-home-fields"><label>From station / city<input id="dt-train-from" placeholder="Bengaluru"></label><label>To station / city<input id="dt-train-to" placeholder="Chennai"></label><label>Journey date<input id="dt-train-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('train')">Find Trains ↗</button></div><p class="dt-home-hint">Open railway search, PNR and Tatkal tools.</p></div>
-        <div id="dt-home-bus" class="dt-home-pane" hidden><div class="dt-home-fields"><label>From<input id="dt-bus-from" placeholder="Bengaluru"></label><label>To<input id="dt-bus-to" placeholder="Mysuru"></label><label>Journey date<input id="dt-bus-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('bus')">Search Buses ↗</button></div></div>
-        <div id="dt-home-hotel" class="dt-home-pane" hidden><div class="dt-home-fields"><label>Destination<input id="dt-hotel-place" placeholder="Goa"></label><label>Check-in<input id="dt-hotel-in" type="date"></label><label>Check-out<input id="dt-hotel-out" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('hotel')">Find Stays ↗</button></div></div>
+        <div id="dt-home-flight" class="dt-home-pane"><div class="dt-home-fields"><label>From<input id="dt-flight-from" placeholder="Bengaluru"></label><label>To<input id="dt-flight-to" placeholder="Delhi"></label><label>Departure<input id="dt-flight-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('flight')">Explore Flights →</button></div><p class="dt-home-hint">Open the dedicated DigiTravel flight page with your search details.</p></div>
+        <div id="dt-home-train" class="dt-home-pane" hidden><div class="dt-home-fields"><label>From city / station<input id="dt-train-from" placeholder="Bengaluru"></label><label>To city / station<input id="dt-train-to" placeholder="Chennai"></label><label>Journey date<input id="dt-train-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('train')">Show Trains →</button></div><p class="dt-home-hint">Your route will be carried to train search automatically. No need to enter it again.</p></div>
+        <div id="dt-home-holiday" class="dt-home-pane" hidden><div class="dt-home-fields"><label>Holiday destination<input id="dt-holiday-place" placeholder="Goa, Kashmir, Kerala"></label><label>Departure city<input id="dt-holiday-from" placeholder="Bengaluru"></label><label>Travel date<input id="dt-holiday-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('holiday')">Explore Holidays →</button></div></div>
+        <div id="dt-home-hotel" class="dt-home-pane" hidden><div class="dt-home-fields"><label>Destination<input id="dt-hotel-place" placeholder="Goa"></label><label>Check-in<input id="dt-hotel-in" type="date"></label><label>Check-out<input id="dt-hotel-out" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('hotel')">Explore Hotels →</button></div></div>
       </div>
       <div class="hero-pills">
         <span class="hero-pill" onclick="nav('states')">🗺️ 36 States & UTs</span>
@@ -3168,25 +3163,33 @@ setTimeout(showDailyDigiAnnouncement,900);
 <script>
 function dtHomeTab(name,button){
  document.querySelectorAll('.dt-home-tabs .hsc-tab').forEach(b=>b.classList.toggle('act',b===button));
- ['planner','flight','train','bus','hotel'].forEach(k=>{const p=document.getElementById('dt-home-'+k);if(p)p.hidden=k!==name});
+ ['flight','train','holiday','hotel'].forEach(k=>{const p=document.getElementById('dt-home-'+k);if(p)p.hidden=k!==name});
 }
 function dtHomeSearch(kind){
  const v=id=>(document.getElementById(id)?.value||'').trim();
- const urls={
-  flight:'https://www.google.com/travel/flights',
-  train:'https://www.irctc.co.in/nget/train-search',
-  bus:'https://www.redbus.in/',
-  hotel:'https://www.google.com/travel/hotels'
- };
- let q='';
- if(kind==='flight')q='Flights from '+v('dt-flight-from')+' to '+v('dt-flight-to')+' on '+v('dt-flight-date');
- if(kind==='train')q=v('dt-train-from')+' to '+v('dt-train-to')+' on '+v('dt-train-date');
- if(kind==='bus')q=v('dt-bus-from')+' to '+v('dt-bus-to')+' on '+v('dt-bus-date');
- if(kind==='hotel')q='Hotels in '+v('dt-hotel-place')+' check in '+v('dt-hotel-in')+' check out '+v('dt-hotel-out');
- if((kind==='flight'&&(!v('dt-flight-from')||!v('dt-flight-to')))||(kind==='train'&&(!v('dt-train-from')||!v('dt-train-to')))||(kind==='bus'&&(!v('dt-bus-from')||!v('dt-bus-to')))||(kind==='hotel'&&!v('dt-hotel-place'))){alert('Please enter your route or destination first.');return}
- if(kind==='train'){if(typeof nav==='function'){nav('rail')}else{window.location.href='./index.html#rail'}return}
- const url=kind==='hotel'?urls[kind]+'?q='+encodeURIComponent(q):urls[kind]+'?q='+encodeURIComponent(q);
- window.open(url,'_blank','noopener');
+ if(kind==='train'){
+  const from=v('dt-train-from'),to=v('dt-train-to'),date=v('dt-train-date');
+  if(!from||!to||!date){alert('Please enter origin, destination and journey date.');return;}
+  window.DT_PENDING_RAIL_SEARCH={from,to,date};
+  nav('rail');
+  setTimeout(()=>{
+   const a=document.getElementById('rail-from'),b=document.getElementById('rail-to'),d=document.getElementById('rail-date'),form=document.getElementById('rail-plan-form');
+   if(a&&b&&d&&form){a.value=from;b.value=to;d.value=date;form.requestSubmit();}
+  },120);
+  return;
+ }
+ if(kind==='flight'){
+  if(!v('dt-flight-from')||!v('dt-flight-to')||!v('dt-flight-date')){alert('Please enter origin, destination and departure date.');return;}
+  window.DT_SERVICE_SEARCH={from:v('dt-flight-from'),to:v('dt-flight-to'),date:v('dt-flight-date')};nav('flights');return;
+ }
+ if(kind==='holiday'){
+  if(!v('dt-holiday-place')){alert('Please enter a holiday destination.');return;}
+  window.DT_SERVICE_SEARCH={destination:v('dt-holiday-place'),from:v('dt-holiday-from'),date:v('dt-holiday-date')};nav('holidays');return;
+ }
+ if(kind==='hotel'){
+  if(!v('dt-hotel-place')){alert('Please enter a hotel destination.');return;}
+  window.DT_SERVICE_SEARCH={destination:v('dt-hotel-place'),checkin:v('dt-hotel-in'),checkout:v('dt-hotel-out')};nav('hotels');return;
+ }
 }
 </script>
 </body>
