@@ -411,7 +411,7 @@ body{background:#f5f8fc}
 .card:hover,.dest-card:hover,.state-card:hover,.template-card:hover,.gem-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,52,96,.13)}
 section[style*="padding:52px"],section[style*="padding:48px"]{scroll-margin-top:90px}
 footer{border-radius:24px 24px 0 0}
-.dt-home-search{margin-top:24px}
+.dt-home-pane[hidden]{display:none!important}\n.dt-home-search{margin-top:24px}
 .dt-home-tabs{margin-bottom:18px}
 .dt-home-popular{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
 .dt-home-popular span{font-size:11px;color:var(--slate);font-weight:800}
@@ -2965,7 +2965,7 @@ function dtHomeSearch(kind){
  if(kind==='bus')q=v('dt-bus-from')+' to '+v('dt-bus-to')+' on '+v('dt-bus-date');
  if(kind==='hotel')q='Hotels in '+v('dt-hotel-place')+' check in '+v('dt-hotel-in')+' check out '+v('dt-hotel-out');
  if((kind==='flight'&&(!v('dt-flight-from')||!v('dt-flight-to')))||(kind==='train'&&(!v('dt-train-from')||!v('dt-train-to')))||(kind==='bus'&&(!v('dt-bus-from')||!v('dt-bus-to')))||(kind==='hotel'&&!v('dt-hotel-place'))){alert('Please enter your route or destination first.');return}
- if(kind==='train'){window.location.href='./index.html#rail';return}
+ if(kind==='train'){if(typeof nav==='function'){nav('rail')}else{window.location.href='./index.html#rail'}return}
  const url=kind==='hotel'?urls[kind]+'?q='+encodeURIComponent(q):urls[kind]+'?q='+encodeURIComponent(q);
  window.open(url,'_blank','noopener');
 }
