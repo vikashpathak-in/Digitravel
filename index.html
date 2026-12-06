@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>DigiTravel – India Travel Guide & Itinerary Planner</title>
+<title>DigiTravel | Plan Better. Travel Smarter.</title>
 <meta name="description" content="Discover destinations across India, build travel itineraries, plan group trips and estimate budgets with DigiTravel.">
 <meta name="keywords" content="India travel guide, itinerary planner, pilgrimage, group trip, budget travel India"/>
-<meta property="og:title" content="DigiTravel – Explore India. Plan Better. Travel Smarter."/>
+<meta property="og:title" content="DigiTravel – Plan Better. Travel Smarter."/>
 <meta property="og:description" content="Discover destinations, build itineraries, plan group trips and budget your journey across India."/>
 <meta name="theme-color" content="#0F3460"/>
 <link rel="manifest" href="./manifest.webmanifest"/>
@@ -14,13 +14,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="DigiTravel"/>
 <link rel="apple-touch-icon" href="./icons/digitravel-icon.svg"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇳</text></svg>"/>
+<link rel="icon" href="./icons/digitravel-icon.svg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 
 <style>
 /* ═══════════════════════════════════════════
-   DESIGN SYSTEM — DigiTravel 2.0
+   DESIGN SYSTEM — DigiTravel
    Premium, India-inspired, mobile-first
 ═══════════════════════════════════════════ */
 :root {
@@ -439,7 +439,7 @@ footer{border-radius:24px 24px 0 0}
 <div id="dt-popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="dt-popup-title" onclick="if(event.target===this)closeTravelPopup()">
   <div class="dt-popup" id="dt-popup-card">
     <button class="dt-popup-close" type="button" aria-label="Close popup" onclick="closeTravelPopup()">×</button>
-    <div class="dt-popup-top"><div class="dt-popup-icon" id="dt-popup-icon">🧭</div><div class="dt-popup-title" id="dt-popup-title">Welcome to DigiTravel</div><div class="dt-popup-sub" id="dt-popup-sub">Explore India. Plan better. Travel smarter.</div></div>
+    <div class="dt-popup-top"><div class="dt-popup-icon" id="dt-popup-icon">🧭</div><div class="dt-popup-title" id="dt-popup-title">Welcome to DigiTravel</div><div class="dt-popup-sub" id="dt-popup-sub">Plan Better. Travel Smarter.</div></div>
     <div class="dt-popup-body"><p id="dt-popup-message"></p><div class="dt-popup-list" id="dt-popup-list"></div><div class="dt-popup-actions"><button type="button" class="btn-primary" onclick="travelPopupNavigate('destinations')">Explore India</button><button type="button" class="btn-ghost" onclick="travelPopupNavigate('group')">Plan a Trip</button></div></div>
   </div>
 </div>
@@ -449,9 +449,8 @@ footer{border-radius:24px 24px 0 0}
 <nav id="topnav">
   <div class="nav-inner">
     <button class="logo-btn" onclick="nav('home')">
-      <span>🇮🇳</span>
+      <span class="dt-brand-mark" aria-hidden="true">✦</span>
       <span>Digi<span class="logo-accent">Travel</span></span>
-      <span class="logo-tag">2.0</span>
     </button>
     <div class="nav-links">
       <button class="nav-btn" onclick="nav(&#39;states&#39;)">States & UTs</button>
