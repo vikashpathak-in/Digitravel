@@ -615,6 +615,13 @@ footer{border-radius:24px 24px 0 0}
 #page-rail #rail-plan-results>.card>div{padding:0!important}
 #page-rail #rail-plan-results .rail-empty-state{margin:14px;padding:17px}
 @media(max-width:520px){#page-rail .irctc-train-times{grid-template-columns:1fr 1fr;gap:10px}#page-rail .irctc-duration{display:none}#page-rail .irctc-train-times>div:nth-child(3){text-align:right}#page-rail .irctc-train-times>div:not(.irctc-duration) strong{font-size:18px}#page-rail .irctc-results-head>small{max-width:100px}}
+
+/* Product hub inspired by online travel portals */
+.dt-product-hub{width:min(920px,100%);margin:28px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:left}
+.dt-product-card{background:#fff;color:#18324a;border:1px solid rgba(255,255,255,.55);border-radius:14px;padding:18px 16px;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 12px 30px rgba(0,0,0,.13);transition:transform .2s,box-shadow .2s}
+.dt-product-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.2)}
+.dt-product-icon{font-size:27px;margin-bottom:10px}.dt-product-card strong{font-size:15px}.dt-product-card small{font-size:11px;color:#718096;margin-top:4px}.dt-product-card b{font-size:11px;color:#d65b22;margin-top:auto;padding-top:12px}
+@media(max-width:700px){.dt-product-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:22px}.dt-product-card{min-height:132px;padding:14px}}
 </style>
 <link rel="canonical" href="https://vikashpathak-in.github.io/Digitravel/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -702,18 +709,12 @@ footer{border-radius:24px 24px 0 0}
       </h1>
       <p class="hero-sub">Plan smarter with AI itineraries, pilgrimage guides, hidden gems, group trip planner and trusted booking comparisons — all free.</p>
 
-      <!-- ViaWorld-style floating search card -->
-      <div class="hero-search-card dt-home-search">
-        <div class="hsc-tabs dt-home-tabs" aria-label="Travel services">
-          <button class="hsc-tab act" onclick="dtHomeTab('flight',this)">✈ Flights</button>
-          <button class="hsc-tab" onclick="dtHomeTab('train',this)">🚆 Trains</button>
-          <button class="hsc-tab" onclick="dtHomeTab('holiday',this)">🏖 Holidays</button>
-          <button class="hsc-tab" onclick="dtHomeTab('hotel',this)">🏨 Hotels</button>
-        </div>
-        <div id="dt-home-flight" class="dt-home-pane"><div class="dt-home-fields"><label>From<input id="dt-flight-from" placeholder="Bengaluru"></label><label>To<input id="dt-flight-to" placeholder="Delhi"></label><label>Departure<input id="dt-flight-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('flight')">Explore Flights →</button></div><p class="dt-home-hint">Open the dedicated DigiTravel flight page with your search details.</p></div>
-        <div id="dt-home-train" class="dt-home-pane" hidden><div class="dt-home-fields"><label>From city / station<input id="dt-train-from" placeholder="Bengaluru"></label><label>To city / station<input id="dt-train-to" placeholder="Chennai"></label><label>Journey date<input id="dt-train-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('train')">Show Trains →</button></div><p class="dt-home-hint">Your route will be carried to train search automatically. No need to enter it again.</p></div>
-        <div id="dt-home-holiday" class="dt-home-pane" hidden><div class="dt-home-fields"><label>Holiday destination<input id="dt-holiday-place" placeholder="Goa, Kashmir, Kerala"></label><label>Departure city<input id="dt-holiday-from" placeholder="Bengaluru"></label><label>Travel date<input id="dt-holiday-date" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('holiday')">Explore Holidays →</button></div></div>
-        <div id="dt-home-hotel" class="dt-home-pane" hidden><div class="dt-home-fields"><label>Destination<input id="dt-hotel-place" placeholder="Goa"></label><label>Check-in<input id="dt-hotel-in" type="date"></label><label>Check-out<input id="dt-hotel-out" type="date"></label><button class="hsc-btn" onclick="dtHomeSearch('hotel')">Explore Hotels →</button></div></div>
+      <!-- Dedicated travel products, each with its own page -->
+      <div class="dt-product-hub" aria-label="DigiTravel services">
+        <a class="dt-product-card" href="./flights.html"><span class="dt-product-icon">✈️</span><strong>Flights</strong><small>Search flight options</small><b>Explore →</b></a>
+        <a class="dt-product-card" href="./trains.html"><span class="dt-product-icon">🚆</span><strong>Trains</strong><small>Find trains by route</small><b>Search trains →</b></a>
+        <a class="dt-product-card" href="./holidays.html"><span class="dt-product-icon">🏖️</span><strong>Holiday Packages</strong><small>Discover places and trips</small><b>Explore holidays →</b></a>
+        <a class="dt-product-card" href="./hotels.html"><span class="dt-product-icon">🏨</span><strong>Hotels</strong><small>Find a place to stay</small><b>Explore hotels →</b></a>
       </div>
       <div class="hero-pills">
         <span class="hero-pill" onclick="nav('states')">🗺️ 36 States & UTs</span>
@@ -732,7 +733,7 @@ footer{border-radius:24px 24px 0 0}
       <div style="text-align:center"><div style="font-family:var(--font-d);font-size:24px;font-weight:900;color:#F9A825">36</div><div style="font-size:11px;opacity:.7">States & UTs</div></div>
       <div style="text-align:center"><div style="font-family:var(--font-d);font-size:24px;font-weight:900;color:#F9A825">200+</div><div style="font-size:11px;opacity:.7">Destinations</div></div>
       <div style="text-align:center"><div style="font-family:var(--font-d);font-size:24px;font-weight:900;color:#F9A825">50+</div><div style="font-size:11px;opacity:.7">Trip Templates</div></div>
-      <div style="text-align:center"><div style="font-family:var(--font-d);font-size:24px;font-weight:900;color:#F9A825">AI</div><div style="font-size:11px;opacity:.7">Group Planner</div></div>
+      <div style="text-align:center"><div style="font-family:var(--font-d);font-size:24px;font-weight:900;color:#F9A825">4</div><div style="font-size:11px;opacity:.7">Travel Services</div></div>
       <div style="text-align:center"><div style="font-family:var(--font-d);font-size:24px;font-weight:900;color:#F9A825">Free</div><div style="font-size:11px;opacity:.7">No Booking Fees</div></div>
     </div>
   </div>
