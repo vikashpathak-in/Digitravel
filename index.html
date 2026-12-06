@@ -411,8 +411,7 @@ body{background:#f5f8fc}
 .card:hover,.dest-card:hover,.state-card:hover,.template-card:hover,.gem-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,52,96,.13)}
 section[style*="padding:52px"],section[style*="padding:48px"]{scroll-margin-top:90px}
 footer{border-radius:24px 24px 0 0}
-.dt-home-pane[hidden]{display:none!important}\n.dt-home-search{margin-top:24px}
-.dt-home-tabs{margin-bottom:18px}
+
 .dt-home-popular{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
 .dt-home-popular span{font-size:11px;color:var(--slate);font-weight:800}
 .dt-home-popular button{border:1px solid var(--steel);background:var(--ice);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700}
@@ -421,7 +420,7 @@ footer{border-radius:24px 24px 0 0}
 .dt-home-fields label{display:block;color:var(--slate);font-size:10px;text-transform:uppercase;letter-spacing:.8px;font-weight:800}
 .dt-home-fields input{display:block;width:100%;min-width:0;margin-top:5px;padding:12px;border:1.5px solid var(--steel);border-radius:11px;background:var(--ice);color:var(--ink);font-size:14px;font-weight:600}
 .dt-home-hint{font-size:11px;color:var(--slate);margin-top:10px}
-@media(max-width:760px){.hero{padding-top:42px!important;padding-bottom:40px!important}.dt-home-fields{grid-template-columns:1fr 1fr}.dt-home-fields button{grid-column:1/-1}.dt-home-tabs{gap:0!important}}
+@media(max-width:760px){.hero{padding-top:42px!important;padding-bottom:40px!important}}
 @media(max-width:480px){.dt-home-fields{grid-template-columns:1fr}.dt-home-fields button{grid-column:auto}.hero-search-card{padding:18px!important}.dt-home-popular{gap:6px}}
 
 /* Homepage visual direction based on the approved reference */
@@ -450,7 +449,6 @@ footer{border-radius:24px 24px 0 0}
 #hero .dt-home-fields input{padding:10px;font-size:12px}
 #hero .hero-pills{gap:7px}
 #hero .hero-pill{font-size:10px;padding:5px 10px}
-.dt-home-pane[hidden]{display:none!important}
 #page-home>div[style*="background:var(--navy);color:#fff;padding:18px 24px"]{background:#75434a!important;padding:11px 18px!important}
 #page-home>div[style*="background:var(--navy);color:#fff;padding:18px 24px"] .wrap{gap:25px}
 @media(max-width:760px){#hero{padding:34px 15px 38px!important}#hero .hero-search-card{max-width:100%!important}#hero .dt-home-fields{grid-template-columns:1fr 1fr}#hero .dt-home-fields button{grid-column:1/-1}#topnav .nav-inner{min-height:54px}}
@@ -710,7 +708,7 @@ footer{border-radius:24px 24px 0 0}
         Explore India<br/>
         <span class="hl">Like Never Before</span>
       </h1>
-      <p class="hero-sub">Plan smarter with AI itineraries, pilgrimage guides, hidden gems, group trip planner and trusted booking comparisons — all free.</p>
+      <p class="hero-sub">Discover destinations, pilgrimage guides, hidden gems and travel services across India.</p>
 
       <!-- Dedicated travel products, each with its own page -->
       <div class="dt-product-hub" aria-label="DigiTravel services">
@@ -3165,10 +3163,6 @@ setTimeout(showDailyDigiAnnouncement,900);
 
 
 <script>
-function dtHomeTab(name,button){
- document.querySelectorAll('.dt-home-tabs .hsc-tab').forEach(b=>b.classList.toggle('act',b===button));
- ['flight','train','holiday','hotel'].forEach(k=>{const p=document.getElementById('dt-home-'+k);if(p)p.hidden=k!==name});
-}
 function dtHomeSearch(kind){
  const v=id=>(document.getElementById(id)?.value||'').trim();
  if(kind==='train'){
