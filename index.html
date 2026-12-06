@@ -2413,8 +2413,7 @@ async function railLookup(endpoint,resultId,loadingText){
   if(!response.ok||payload.success===false)throw new Error(payload?.error?.message||'Rail enquiry failed. Please try again.');
   const data=payload.data||payload;
   const card=document.createElement('div');card.style.cssText='margin-top:12px;padding:14px;border:1px solid var(--steel);border-radius:12px;background:var(--ice)';
-  const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:420px;overflow:auto;margin:0';pre.textContent=JSON.stringify(data,null,2);
-  card.appendChild(pre);const note=document.createElement('p');note.style.cssText='font-size:10px;color:var(--muted);margin:10px 0 0';note.textContent='Third-party railway data. Verify important details on official railway channels.';card.appendChild(note);
+  const body=document.createElement('div');body.innerHTML=railFormatData(data);card.appendChild(body);const note=document.createElement('p');note.style.cssText='font-size:10px;color:var(--muted);margin:10px 0 0';note.textContent='Third-party railway data. Verify important details on official railway channels.';card.appendChild(note);
   result.replaceChildren(card);
  }catch(error){result.innerHTML='<p role="alert" style="margin-top:12px;padding:12px;border-radius:10px;background:#fff7f7;color:#991b1b;font-size:12px">'+escapeRailHTML(error.message||'Could not connect to railway service.')+'</p>';}
 }
@@ -2790,11 +2789,30 @@ function railReset(){
  document.getElementById('rail-plan-status').textContent='';
  document.getElementById('rail-plan-results').innerHTML='';
 }
+function railFormatLabel(key){
+ return String(key||'Details').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\\b\\w/g,ch=>ch.toUpperCase());
+}
+function railFormatValue(value,key,depth=0){
+ if(value===null||value===undefined||value==='')return '';
+ if(typeof value==='boolean')return value?'Yes':'No';
+ if(typeof value!=='object')return '<span>'+escapeRailHTML(String(value))+'</span>';
+ if(Array.isArray(value)){
+  if(!value.length)return '<span class="rail-empty">No data available</span>';
+  return '<div class="rail-data-list">'+value.map((item,i)=>'<div class="rail-data-item">'+(typeof item==='object'&&item!==null?railFormatValue(item,'',depth+1):'<span>'+escapeRailHTML(String(item))+'</span>')+'</div>').join('')+'</div>';
+ }
+ const entries=Object.entries(value).filter(([k,v])=>v!==null&&v!==undefined&&v!=='');
+ if(!entries.length)return '<span class="rail-empty">No details available</span>';
+ return '<div class="rail-data-grid">'+entries.map(([k,v])=>'<div class="rail-data-field"><small>'+escapeRailHTML(railFormatLabel(k))+'</small><div>'+railFormatValue(v,k,depth+1)+'</div></div>').join('')+'</div>';
+}
+function railFormatData(data){
+ const content=data&&typeof data==='object'?(data.data&&typeof data.data==='object'?data.data:data):{result:data};
+ return '<style>.rail-data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.rail-data-field{min-width:0;padding:10px 11px;border:1px solid var(--steel);border-radius:9px;background:#fff}.rail-data-field small{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;margin-bottom:4px}.rail-data-field>div{font-size:12px;font-weight:650;color:var(--slate);overflow-wrap:anywhere}.rail-data-list{display:grid;gap:8px}.rail-data-item{padding:10px;border:1px solid var(--steel);border-radius:9px;background:#fff}.rail-empty{color:var(--muted);font-size:11px;font-weight:400}.rail-data-field .rail-data-grid{margin-top:6px}</style>'+railFormatValue(content,'',0);
+}
 function railShowData(title,data){
  const root=document.getElementById('rail-plan-results');
  const card=document.createElement('section');card.className='card';card.style.cssText='padding:18px;margin:14px 0';
- const h=document.createElement('h3');h.textContent=title;h.style.marginBottom='10px';card.appendChild(h);
- const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;max-height:520px;overflow:auto';pre.textContent=JSON.stringify(data,null,2);card.appendChild(pre);root.appendChild(card);
+ const h=document.createElement('h3');h.textContent=title;h.style.marginBottom='12px';card.appendChild(h);
+ const body=document.createElement('div');body.innerHTML=railFormatData(data);card.appendChild(body);root.appendChild(card);
 }
 async function submitRailPlan(e){
  e.preventDefault();
