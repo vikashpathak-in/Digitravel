@@ -873,6 +873,25 @@ footer { background:var(--navy2); color:rgba(255,255,255,.72); padding:44px 24px
 </div>
 <p style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.5">Live data is supplied by Indian Railways/NTES, not calculated or stored by DigiTravel. Running information is near real-time and can change; confirm critical journey details with railway authorities.</p>
 </section></div>
+<div class="wrap" style="padding:8px 22px 0;max-width:960px">
+<div class="card" style="padding:20px;margin-bottom:16px">
+<h2 style="margin-bottom:6px">Train schedule & route</h2>
+<p style="font-size:13px;color:var(--muted)">Enter a train number to view its route and scheduled halts.</p>
+<form onsubmit="lookupRailSchedule(event)" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px">
+<label style="font-size:12px;font-weight:800">TRAIN NUMBER<input id="dt-schedule-number" class="field" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="e.g. 12627" required style="display:block;margin-top:5px"></label>
+<button class="btn-primary" type="submit">Check schedule</button>
+</form><div id="dt-schedule-result" aria-live="polite"></div>
+</div>
+<div class="card" style="padding:20px;margin-bottom:16px">
+<h2 style="margin-bottom:6px">PNR status enquiry</h2>
+<p style="font-size:13px;color:var(--muted)">Check the latest status for a 10-digit PNR. Avoid sharing your PNR with anyone you do not trust.</p>
+<form onsubmit="lookupRailPNR(event)" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px">
+<label style="font-size:12px;font-weight:800">10-DIGIT PNR<input id="dt-pnr-number" class="field" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Enter PNR number" required style="display:block;margin-top:5px"></label>
+<button class="btn-primary" type="submit">Check PNR</button>
+</form><div id="dt-pnr-result" aria-live="polite"></div>
+<p style="font-size:10px;color:var(--muted);margin-top:9px">PNR lookup is sent to the configured third-party railway data provider. DigiTravel does not save PNR numbers or enquiry results.</p>
+</div>
+</div>
 <div class="wrap" style="padding:26px 22px;max-width:960px">
 <div class="card" style="padding:22px"><h2 style="margin-bottom:6px">Search your journey</h2><p style="font-size:13px;color:var(--muted)">Search and select a city from the suggestions, or enter a station code directly.</p>
 <form id="rail-plan-form" onsubmit="submitRailPlan(event)">
@@ -888,7 +907,16 @@ footer { background:var(--navy2); color:rgba(255,255,255,.72); padding:44px 24px
 <label>Connecting trains<select id="rail-transfers" style="display:block;width:100%;padding:12px;margin-top:6px"><option value="0">Direct trains only</option><option value="1" selected>Direct + up to 1 change</option><option value="2">Direct + up to 2 changes</option><option value="3">Direct + up to 3 changes</option></select></label>
 </div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-primary" type="submit">Search trains & plan route</button><button class="btn btn-outline" type="button" onclick="railReset()">Reset</button></div></form></div>
 <div id="rail-plan-status" role="status" style="margin:16px 0;color:var(--muted)"></div><div id="rail-plan-results"></div>
-<div class="card" style="padding:18px;margin-top:18px"><h3>Book your ticket</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 14px">DigiTravel helps plan the route. Complete passenger details, check final fare and seat availability, and book through IRCTC.</p><a class="btn btn-primary" href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener">Open IRCTC train booking ↗</a> <a href="https://www.indianrail.gov.in/" target="_blank" rel="noopener" style="margin-left:10px">Indian Railways enquiry</a></div>
+<div class="card" id="dt-rail-booking" style="padding:20px;margin-top:18px;border-top:4px solid var(--teal)">
+<h2>Book your train ticket</h2>
+<p style="font-size:13px;color:var(--muted);margin:6px 0 14px">Choose an official or authorised booking service. Check passenger details, class, quota, fare, availability and cancellation rules before payment.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+<a class="btn btn-primary" href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none">Book on IRCTC ↗</a>
+<a class="btn btn-outline" href="https://www.redbus.in/railways" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none">Book on redRail ↗</a>
+<a class="btn btn-outline" href="https://www.indianrail.gov.in/" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none">Indian Railways ↗</a>
+</div>
+<p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px">DigiTravel does not issue tickets, hold seats, collect payment or guarantee availability. Booking and payment take place on the selected provider's website. Never enter your IRCTC password, OTP or card details on DigiTravel.</p>
+</div>
 <p style="font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6">Railway search is powered by a third-party data provider when configured. Results may be delayed or incomplete and do not guarantee seats, fares or reservations. Verify all details on IRCTC/NTES before booking.</p></div></div>
 <!-- ════════════ BOTTOM NAV ════════════ -->
 <div id="bnav">
@@ -2326,6 +2354,31 @@ function lookupRailLiveStatus(){
     .catch(()=>{result.innerHTML='<div style="margin-top:12px;padding:13px;border:1px solid #fecaca;border-radius:10px;background:#fff7f7;color:#991b1b;font-size:12px">Could not connect to the rail service. Check the Worker URL and try again later.</div>';});
 }
 
+async function railLookup(endpoint,resultId,loadingText){
+ const result=document.getElementById(resultId);if(!result)return;
+ if(!DIGITRAVEL_RAIL_API_BASE){result.textContent='Rail data service is not configured.';return;}
+ result.innerHTML='<p style="margin-top:12px;font-size:13px;color:var(--muted)">'+escapeRailHTML(loadingText)+'</p>';
+ try{
+  const response=await fetch(DIGITRAVEL_RAIL_API_BASE.replace(/\\/$/,'')+endpoint,{headers:{'Accept':'application/json'}});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok||payload.success===false)throw new Error(payload?.error?.message||'Rail enquiry failed. Please try again.');
+  const data=payload.data||payload;
+  const card=document.createElement('div');card.style.cssText='margin-top:12px;padding:14px;border:1px solid var(--steel);border-radius:12px;background:var(--ice)';
+  const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:420px;overflow:auto;margin:0';pre.textContent=JSON.stringify(data,null,2);
+  card.appendChild(pre);const note=document.createElement('p');note.style.cssText='font-size:10px;color:var(--muted);margin:10px 0 0';note.textContent='Third-party railway data. Verify important details on official railway channels.';card.appendChild(note);
+  result.replaceChildren(card);
+ }catch(error){result.innerHTML='<p role="alert" style="margin-top:12px;padding:12px;border-radius:10px;background:#fff7f7;color:#991b1b;font-size:12px">'+escapeRailHTML(error.message||'Could not connect to railway service.')+'</p>';}
+}
+function lookupRailSchedule(event){
+ event.preventDefault();const number=document.getElementById('dt-schedule-number').value.trim();
+ if(!/^[0-9]{5}$/.test(number))return;
+ railLookup('/api/rail/train/'+encodeURIComponent(number)+'/schedule','dt-schedule-result','Fetching train schedule and halts…');
+}
+function lookupRailPNR(event){
+ event.preventDefault();const pnr=document.getElementById('dt-pnr-number').value.trim();
+ if(!/^[0-9]{10}$/.test(pnr))return;
+ railLookup('/api/rail/pnr/'+encodeURIComponent(pnr),'dt-pnr-result','Checking PNR status…');
+}
 function prepareRailPlan(){
   const from=document.getElementById('rail-smart-from')?.value.trim();
   const to=document.getElementById('rail-smart-to')?.value.trim();
