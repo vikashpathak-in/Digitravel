@@ -549,6 +549,48 @@ footer{border-radius:24px 24px 0 0}
 @media(max-width:560px){#page-rail .rail-hero{padding:38px 16px 76px}#page-rail .rail-shell{padding:0 12px}#page-rail .rail-search-card{padding:18px}#page-rail .rail-search-grid{grid-template-columns:1fr 1fr;gap:12px}#page-rail .rail-tools-grid{grid-template-columns:1fr}#page-rail .rail-tool-card:last-child{grid-column:auto}#page-rail .rail-book-card{grid-template-columns:1fr;padding:18px}#page-rail .rail-book-links{display:grid;grid-template-columns:1fr 1fr}#page-rail .rail-search-actions{flex-wrap:wrap}}
 @media(max-width:380px){#page-rail .rail-search-grid{grid-template-columns:1fr}}
 
+/* RailYatri-inspired railway layout */
+#page-rail{background:#f4f6f8;color:#1c2d3d;padding-bottom:46px}
+#page-rail .rail-hero{background:linear-gradient(105deg,#113b63,#176a83);padding:28px 18px 78px;text-align:left}
+#page-rail .rail-hero-inner{max-width:1180px;margin:auto}
+#page-rail .rail-hero h1{font-size:clamp(25px,3vw,36px);margin:8px 0 5px}
+#page-rail .rail-shell{max-width:1180px;margin:-48px auto 0;padding:0 18px}
+#page-rail .rail-search-card,#page-rail .rail-side-card,#page-rail .rail-tool-card{background:#fff;border:1px solid #e1e7ed;border-radius:7px;padding:19px;box-shadow:0 3px 12px rgba(24,48,72,.05)}
+#page-rail .rail-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#page-rail .rail-section-heading h2{font-size:19px;margin:4px 0;color:#1e3448}
+#page-rail .rail-kicker{font-size:9px;letter-spacing:1px;font-weight:850;color:#167c89}
+#page-rail .rail-train-icon{font-size:25px;background:#edf4f8;border-radius:8px;padding:9px}
+#page-rail .rail-search-grid{display:grid;grid-template-columns:1.3fr 1.3fr 1fr .7fr 1fr 1fr;gap:10px}
+#page-rail .rail-search-grid label,#page-rail .rail-tool-form label{font-size:11px;font-weight:750;color:#46586a;display:block}
+#page-rail .rail-search-grid input,#page-rail .rail-search-grid select,#page-rail .rail-tool-form input{display:block;width:100%;height:41px;box-sizing:border-box;margin-top:6px;padding:0 10px;border:1px solid #cfd9e2;border-radius:4px;background:#fff;color:#263c50;font-size:12px}
+#page-rail .rail-search-actions{display:flex;gap:8px;margin-top:14px}
+#page-rail .rail-search-actions .btn,#page-rail .rail-tool-form .btn{height:39px;padding:0 17px;border-radius:4px;font-size:11px;font-weight:800}
+#page-rail .rail-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;margin-top:18px;align-items:start}
+#page-rail .rail-sidebar{display:grid;gap:13px}
+#page-rail .rail-side-icon{display:block;font-size:19px;margin-bottom:8px}
+#page-rail .rail-side-card h3,#page-rail .rail-tool-card h3{font-size:15px;color:#1d354a;margin:5px 0 7px}
+#page-rail .rail-side-card p,#page-rail .rail-tool-card p{font-size:11px;line-height:1.55;color:#718091;margin:0 0 12px}
+#page-rail .rail-tool-form{display:grid;gap:9px}
+#page-rail .rail-side-button{display:flex;align-items:center;justify-content:center;min-height:36px;border:1px solid #cfdae3;border-radius:4px;color:#205f83;text-decoration:none;font-size:10px;font-weight:800;padding:0 8px}
+#page-rail .rail-side-button.filled{background:#c65b2d;border-color:#c65b2d;color:white}
+#page-rail .rail-text-link{display:inline-block;margin-top:10px;color:#176d91;font-size:10px;font-weight:800;text-decoration:none}
+#page-rail .rail-plan-status{margin:12px 2px;font-size:11px;color:#53677a}
+#page-rail #rail-plan-results>.card{margin:0 0 13px!important;padding:16px!important;border:1px solid #e0e7ed!important;border-radius:7px!important;box-shadow:0 2px 9px rgba(30,50,70,.035)!important}
+#page-rail .rail-empty-state{padding:20px;border:1px solid #e0e7ed;border-radius:6px;background:#fff}
+#page-rail .rail-empty-state strong{font-size:13px;color:#263e53}
+#page-rail .rail-empty-state p{font-size:11px;color:#708090;line-height:1.6}
+#page-rail .rail-data-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}
+#page-rail .rail-data-field{padding:9px;border:1px solid #e3e9ee;border-radius:5px;background:#fbfcfd}
+#page-rail .rail-schedule-card{margin-top:14px}
+#page-rail .rail-disclaimer{font-size:10px;color:#8793a0;margin-top:15px}
+#page-rail .rail-train-list-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;background:#f1f5f8;border-bottom:1px solid #e1e7ed;margin:-16px -16px 10px}
+#page-rail .rail-train-row{display:grid;grid-template-columns:1.2fr .7fr .8fr .7fr .8fr;gap:10px;align-items:center;padding:13px 8px;border-bottom:1px solid #e9eef2}
+#page-rail .rail-train-row strong{display:block;font-size:12px;color:#1e3b54}
+#page-rail .rail-train-row small,#page-rail .rail-train-days{display:block;font-size:9px;color:#778797;margin-top:4px}
+#page-rail .rail-train-track{text-align:center;border-top:1px dashed #9eacb8;font-size:9px;color:#8594a1}
+@media(max-width:950px){#page-rail .rail-search-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#page-rail .rail-layout{grid-template-columns:minmax(0,1fr) 255px}}
+@media(max-width:680px){#page-rail .rail-hero{padding:25px 15px 68px}#page-rail .rail-shell{padding:0 11px}#page-rail .rail-search-grid{grid-template-columns:1fr 1fr}#page-rail .rail-layout{grid-template-columns:1fr}#page-rail .rail-sidebar{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){#page-rail .rail-search-grid,#page-rail .rail-sidebar{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://vikashpathak-in.github.io/Digitravel/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -997,64 +1039,24 @@ footer{border-radius:24px 24px 0 0}
  </div>
 </section>
 <main class="rail-shell">
- <section class="rail-search-card">
-  <div class="rail-section-heading"><div><span class="rail-kicker">PLAN YOUR JOURNEY</span><h2>Search trains</h2><p>Choose your stations, date and travel preferences.</p></div><span class="rail-train-icon">🚆</span></div>
-  <form id="rail-plan-form" onsubmit="submitRailPlan(event)">
-   <div class="rail-search-grid">
-    <label>From city / station<input id="rail-from" list="rail-city-options" required autocomplete="off" placeholder="e.g. Bengaluru (SBC)"><small>Enter a city or station code</small></label>
-    <label>To city / station<input id="rail-to" list="rail-city-options" required autocomplete="off" placeholder="Where are you going?"><small>Choose your destination</small></label>
-    <datalist id="rail-city-options">
+ <section class="rail-search-card"><div class="rail-section-heading"><div><span class="rail-kicker">TRAIN SEARCH</span><h2>Find trains for your journey</h2></div><span class="rail-train-icon">🚆</span></div>
+ <form id="rail-plan-form" onsubmit="submitRailPlan(event)"><div class="rail-search-grid">
+ <label>From<input id="rail-from" list="rail-city-options" required autocomplete="off" placeholder="City or station"></label>
+ <label>To<input id="rail-to" list="rail-city-options" required autocomplete="off" placeholder="Destination"></label><datalist id="rail-city-options">
 <option value="Agra (AGC)"></option><option value="Ahmedabad (ADI)"></option><option value="Ajmer (AII)"></option><option value="Amritsar (ASR)"></option><option value="Bengaluru - KSR City (SBC)"></option><option value="Bengaluru - Yesvantpur (YPR)"></option><option value="Bhopal (BPL)"></option><option value="Bhubaneswar (BBS)"></option><option value="Chandigarh (CDG)"></option><option value="Chennai Central (MAS)"></option><option value="Coimbatore (CBE)"></option><option value="Dehradun (DDN)"></option><option value="Delhi - New Delhi (NDLS)"></option><option value="Ernakulam (ERS)"></option><option value="Gaya (GAYA)"></option><option value="Goa - Madgaon (MAO)"></option><option value="Gorakhpur (GKP)"></option><option value="Guwahati (GHY)"></option><option value="Hyderabad - Secunderabad (SC)"></option><option value="Indore (INDB)"></option><option value="Jaipur (JP)"></option><option value="Jammu Tawi (JAT)"></option><option value="Jodhpur (JU)"></option><option value="Kanpur Central (CNB)"></option><option value="Kochi - Ernakulam Town (ERN)"></option><option value="Kolkata - Howrah (HWH)"></option><option value="Lucknow (LKO)"></option><option value="Madurai (MDU)"></option><option value="Mangaluru Central (MAQ)"></option><option value="Mumbai Central (MMCT)"></option><option value="Mumbai - CSMT (CSMT)"></option><option value="Mysuru (MYS)"></option><option value="Nagpur (NGP)"></option><option value="Patna (PNBE)"></option><option value="Pune (PUNE)"></option><option value="Prayagraj (PRYJ)"></option><option value="Ranchi (RNC)"></option><option value="Shimla (SML)"></option><option value="Surat (ST)"></option><option value="Thiruvananthapuram Central (TVC)"></option><option value="Tiruchirappalli (TPJ)"></option><option value="Udaipur City (UDZ)"></option><option value="Varanasi (BSB)"></option><option value="Visakhapatnam (VSKP)"></option><option value="Vijayawada (BZA)"></option><option value="Yesvantpur - Bengaluru (YPR)"></option>
 </datalist>
-    <label>Journey date<input id="rail-date" type="date" required></label>
-    <label>Passengers<select id="rail-passengers"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
-    <label>Travel class<select id="rail-class"><option value="Any">Any class</option><option value="SL">Sleeper (SL)</option><option value="3A">AC 3 Tier (3A)</option><option value="2A">AC 2 Tier (2A)</option><option value="CC">Chair Car (CC)</option><option value="2S">Second Sitting (2S)</option><option value="1A">AC First Class (1A)</option></select></label>
-    <label>Connecting trains<select id="rail-transfers"><option value="0">Direct trains only</option><option value="1" selected>Up to 1 change</option><option value="2">Up to 2 changes</option><option value="3">Up to 3 changes</option></select></label>
-   </div>
-   <div class="rail-search-actions"><button class="btn btn-primary" type="submit">Search trains <span aria-hidden="true">→</span></button><button class="btn btn-outline" type="button" onclick="railReset()">Reset</button></div>
-  </form>
- </section>
- <div id="rail-plan-status" class="rail-plan-status" role="status"></div>
- <div id="rail-plan-results"></div>
- <section class="rail-tools-heading"><span class="rail-kicker">TRAVEL TOOLS</span><h2>More railway services</h2><p>Quick access to official running updates and train information.</p></section>
- <div class="rail-tools-grid">
-  <section class="rail-tool-card">
-   <div class="rail-tool-icon">📍</div><span class="rail-kicker">LIVE UPDATES</span><h3>Train running status</h3>
-   <p>Check the latest train position, delays and expected arrival through NTES.</p>
-   <form onsubmit="openOfficialTrainStatus(event)" class="rail-tool-form">
-    <label>Train number<input id="dt-live-train-number" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" placeholder="e.g. 13023" required></label>
-    <button class="btn btn-primary" type="submit">Open NTES ↗</button>
-   </form>
-   <p id="dt-live-train-note" class="rail-footnote">NTES opens in a new tab. Enter the number and select “Spot Your Train”.</p>
-   <a class="rail-text-link" href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">Open official NTES ↗</a>
-  </section>
-  <section class="rail-tool-card">
-   <div class="rail-tool-icon">🗺️</div><span class="rail-kicker">ROUTE DETAILS</span><h3>Train schedule</h3>
-   <p>View the route and scheduled stops for a train.</p>
-   <form onsubmit="lookupRailSchedule(event)" class="rail-tool-form">
-    <label>Train number<input id="dt-schedule-number" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="e.g. 12627" required></label>
-    <button class="btn btn-primary" type="submit">Check schedule</button>
-   </form>
-   <div id="dt-schedule-result" aria-live="polite"></div>
-  </section>
-  <section class="rail-tool-card">
-   <div class="rail-tool-icon">🎫</div><span class="rail-kicker">PNR ENQUIRY</span><h3>Check PNR status</h3>
-   <p>Live PNR lookup is not available on the current railway data-provider plan.</p>
-   <a class="btn btn-outline rail-full-link" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html" target="_blank" rel="noopener noreferrer">Check on Indian Railways ↗</a>
-   <p class="rail-footnote">Keep your PNR private. DigiTravel does not request or store it.</p>
-  </section>
- </div>
- <section class="rail-book-card">
-  <div><span class="rail-kicker">READY TO BOOK?</span><h2>Continue to an official booking service</h2><p>Compare your options, then verify the final fare, availability and passenger details before payment.</p></div>
-  <div class="rail-book-links">
-   <a class="btn btn-primary" href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer">Book on IRCTC ↗</a>
-   <a class="btn btn-outline" href="https://www.redbus.in/railways" target="_blank" rel="noopener noreferrer">Book on redRail ↗</a>
-  </div>
-  <p class="rail-footnote">DigiTravel does not issue tickets, hold seats or collect payment. Booking and payment happen on the selected provider's website.</p>
- </section>
- <p class="rail-disclaimer">Railway information is supplied by third-party or official sources and may be delayed or incomplete. Always verify journey details on IRCTC or NTES before travel.</p>
-</main>
-</div>
+ <label>Journey date<input id="rail-date" type="date" required></label>
+ <label>Passengers<select id="rail-passengers"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+ <label>Travel class<select id="rail-class"><option value="Any">All classes</option><option value="SL">Sleeper</option><option value="3A">AC 3 Tier</option><option value="2A">AC 2 Tier</option><option value="CC">Chair Car</option><option value="2S">Second Sitting</option><option value="1A">AC First Class</option></select></label>
+ <label>Connections<select id="rail-transfers"><option value="0">Direct trains</option><option value="1" selected>Up to 1 change</option><option value="2">Up to 2 changes</option><option value="3">Up to 3 changes</option></select></label>
+ </div><div class="rail-search-actions"><button class="btn btn-primary" type="submit">Search trains →</button><button class="btn btn-outline" type="button" onclick="railReset()">Reset</button></div></form></section>
+ <div class="rail-layout"><section class="rail-main-column"><div id="rail-plan-status" class="rail-plan-status" role="status"></div><div id="rail-plan-results"></div>
+ <section class="rail-tool-card rail-schedule-card"><span class="rail-kicker">TRAIN INFORMATION</span><h3>Train schedule</h3><p>Check the route and scheduled stops for a train number.</p><form onsubmit="lookupRailSchedule(event)" class="rail-tool-form"><label>Train number<input id="dt-schedule-number" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="e.g. 12627" required></label><button class="btn btn-primary" type="submit">Check schedule</button></form><div id="dt-schedule-result" aria-live="polite"></div></section>
+ </section><aside class="rail-sidebar">
+ <section class="rail-side-card"><span class="rail-side-icon">📍</span><span class="rail-kicker">LIVE TRAIN UPDATES</span><h3>Running status</h3><p>Check current train position, delays and expected arrival on official NTES.</p><form onsubmit="openOfficialTrainStatus(event)" class="rail-tool-form"><label>Train number<input id="dt-live-train-number" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="e.g. 13023" required></label><button class="btn btn-primary" type="submit">Spot your train ↗</button></form><a class="rail-text-link" href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer">Open NTES website ↗</a></section>
+ <section class="rail-side-card"><span class="rail-side-icon">🎫</span><span class="rail-kicker">PNR ENQUIRY</span><h3>PNR status</h3><p>Live PNR lookup requires a higher subscription on the connected data provider.</p><a class="rail-side-button" href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html" target="_blank" rel="noopener noreferrer">Check PNR on Indian Railways ↗</a></section>
+ <section class="rail-side-card rail-advice"><span class="rail-kicker">BOOK WITH CONFIDENCE</span><h3>Ready to book?</h3><p>Verify final fare, class and seat availability before payment.</p><a class="rail-side-button filled" href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer">Book on IRCTC ↗</a><a class="rail-text-link" href="https://www.redbus.in/railways" target="_blank" rel="noopener noreferrer">Explore redRail ↗</a></section>
+ </aside></div><p class="rail-disclaimer">Railway information may be delayed or incomplete. DigiTravel does not issue tickets or collect booking payments. Verify journey details on official railway channels.</p></main>>
 <!-- ════════════ BOTTOM NAV ════════════ -->
 <div id="bnav">
   <button class="bnav-btn act" onclick="nav('home')" data-p="home"><span class="bi">🏠</span>Home</button>
@@ -2924,6 +2926,11 @@ function railFormatValue(value,key,depth=0){
 function railFormatData(data){
  const payload=data&&typeof data==='object'?data:{result:data};
  const content=payload.data&&typeof payload.data==='object'?payload.data:payload;
+ if(Array.isArray(content.trains)&&content.trains.length){
+  const pick=(o,ks)=>{for(const k of ks){if(o?.[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k]}return ''};
+  const rows=content.trains.map(t=>'<article class="rail-train-row"><div><strong>'+escapeRailHTML(String(pick(t,['name','trainName','train_name'])||'Train'))+'</strong><small>Train no. '+escapeRailHTML(String(pick(t,['number','trainNumber','train_number'])||'Not provided'))+'</small></div><div><strong>'+escapeRailHTML(String(pick(t,['departureTime','departure','depTime'])||'--'))+'</strong><small>'+escapeRailHTML(String(pick(t,['from','source','origin'])||''))+'</small></div><div class="rail-train-track">'+escapeRailHTML(String(pick(t,['duration','travelTime'])||'Journey'))+'</div><div><strong>'+escapeRailHTML(String(pick(t,['arrivalTime','arrival','arrTime'])||'--'))+'</strong><small>'+escapeRailHTML(String(pick(t,['to','destination'])||''))+'</small></div><div class="rail-train-days">'+escapeRailHTML(String(pick(t,['runningDays','days','runDays'])||'Schedule not provided'))+'</div></article>').join('');
+  return '<div class="rail-train-list-head"><strong>'+escapeRailHTML(String(content.count??content.trains.length))+' trains found</strong><span>Provider route results</span></div>'+rows;
+ }
  if(Array.isArray(content.trains)&&content.trains.length===0){
   const from=content.from?.name||content.from?.code||'selected origin';
   const to=content.to?.name||content.to?.code||'selected destination';
