@@ -591,6 +591,30 @@ footer{border-radius:24px 24px 0 0}
 @media(max-width:950px){#page-rail .rail-search-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#page-rail .rail-layout{grid-template-columns:minmax(0,1fr) 255px}}
 @media(max-width:680px){#page-rail .rail-hero{padding:25px 15px 68px}#page-rail .rail-shell{padding:0 11px}#page-rail .rail-search-grid{grid-template-columns:1fr 1fr}#page-rail .rail-layout{grid-template-columns:1fr}#page-rail .rail-sidebar{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){#page-rail .rail-search-grid,#page-rail .rail-sidebar{grid-template-columns:1fr}}
+/* IRCTC-style train result list */
+#page-rail .irctc-results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eef4f8;border:1px solid #dce6ee;border-bottom:0;border-radius:7px 7px 0 0;padding:13px 15px}
+#page-rail .irctc-results-head strong{display:block;color:#1b3c57;font-size:14px}
+#page-rail .irctc-results-head span{display:block;color:#687d8e;font-size:10px;margin-top:4px}
+#page-rail .irctc-results-head>small{font-size:9px;color:#74899a;text-align:right}
+#page-rail .irctc-train-row{background:#fff;border:1px solid #dce5ec;border-top:0;padding:15px 16px}
+#page-rail .irctc-train-row:last-child{border-radius:0 0 7px 7px}
+#page-rail .irctc-train-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#page-rail .irctc-train-title strong{display:block;font-size:13px;color:#174b70}
+#page-rail .irctc-train-title span,#page-rail .irctc-train-days{display:block;font-size:10px;color:#738494;margin-top:4px}
+#page-rail .irctc-train-times{display:grid;grid-template-columns:minmax(90px,1fr) minmax(100px,1.3fr) minmax(90px,1fr);gap:14px;align-items:center;margin:16px 0 12px}
+#page-rail .irctc-train-times>div:not(.irctc-duration) strong{display:block;font-size:20px;color:#243b50;letter-spacing:-.4px}
+#page-rail .irctc-train-times>div:not(.irctc-duration) span{display:block;font-size:10px;color:#718294;margin-top:4px}
+#page-rail .irctc-duration{text-align:center;color:#6c8192;font-size:9px}
+#page-rail .irctc-duration i{display:block;border-top:1px solid #bdcbd6;margin:7px 0 0;position:relative}
+#page-rail .irctc-duration i:after{content:"";position:absolute;right:0;top:-4px;width:7px;height:7px;border-top:1px solid #bdcbd6;border-right:1px solid #bdcbd6;transform:rotate(45deg)}
+#page-rail .irctc-train-meta{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+#page-rail .irctc-train-meta span{font-size:9px;color:#385b72;background:#f0f5f8;border:1px solid #e1eaf0;border-radius:4px;padding:5px 8px}
+#page-rail .irctc-train-foot{border-top:1px solid #edf1f4;padding-top:9px;font-size:9px;color:#8593a0}
+#page-rail #rail-plan-results>.card{padding:0!important;overflow:hidden}
+#page-rail #rail-plan-results>.card>h3{padding:12px 15px;margin:0!important;background:#f8fafb;border-bottom:1px solid #e5ebf0;font-size:13px!important}
+#page-rail #rail-plan-results>.card>div{padding:0!important}
+#page-rail #rail-plan-results .rail-empty-state{margin:14px;padding:17px}
+@media(max-width:520px){#page-rail .irctc-train-times{grid-template-columns:1fr 1fr;gap:10px}#page-rail .irctc-duration{display:none}#page-rail .irctc-train-times>div:nth-child(3){text-align:right}#page-rail .irctc-train-times>div:not(.irctc-duration) strong{font-size:18px}#page-rail .irctc-results-head>small{max-width:100px}}
 </style>
 <link rel="canonical" href="https://vikashpathak-in.github.io/Digitravel/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -2926,18 +2950,32 @@ function railFormatValue(value,key,depth=0){
 function railFormatData(data){
  const payload=data&&typeof data==='object'?data:{result:data};
  const content=payload.data&&typeof payload.data==='object'?payload.data:payload;
- if(Array.isArray(content.trains)&&content.trains.length){
-  const pick=(o,ks)=>{for(const k of ks){if(o?.[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k]}return ''};
-  const rows=content.trains.map(t=>'<article class="rail-train-row"><div><strong>'+escapeRailHTML(String(pick(t,['name','trainName','train_name'])||'Train'))+'</strong><small>Train no. '+escapeRailHTML(String(pick(t,['number','trainNumber','train_number'])||'Not provided'))+'</small></div><div><strong>'+escapeRailHTML(String(pick(t,['departureTime','departure','depTime'])||'--'))+'</strong><small>'+escapeRailHTML(String(pick(t,['from','source','origin'])||''))+'</small></div><div class="rail-train-track">'+escapeRailHTML(String(pick(t,['duration','travelTime'])||'Journey'))+'</div><div><strong>'+escapeRailHTML(String(pick(t,['arrivalTime','arrival','arrTime'])||'--'))+'</strong><small>'+escapeRailHTML(String(pick(t,['to','destination'])||''))+'</small></div><div class="rail-train-days">'+escapeRailHTML(String(pick(t,['runningDays','days','runDays'])||'Schedule not provided'))+'</div></article>').join('');
-  return '<div class="rail-train-list-head"><strong>'+escapeRailHTML(String(content.count??content.trains.length))+' trains found</strong><span>Provider route results</span></div>'+rows;
+ const pick=(o,keys)=>{for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&v!=='')return v;}return '';};
+ const display=v=>Array.isArray(v)?v.join(', '):typeof v==='object'&&v!==null?(v.name||v.stationName||v.code||JSON.stringify(v)):String(v??'');
+ const trains=Array.isArray(content.trains)?content.trains:[];
+ if(trains.length){
+  const from=content.from?.name||content.from?.code||'Origin';
+  const to=content.to?.name||content.to?.code||'Destination';
+  const rows=trains.map(t=>{
+   const name=pick(t,['name','trainName','train_name','train']);const number=pick(t,['number','trainNumber','train_number','trainNo','train_no','no']);
+   const dep=pick(t,['departureTime','departure','depTime','fromTime','startTime']);const arr=pick(t,['arrivalTime','arrival','arrTime','toTime','endTime']);
+   const src=pick(t,['from','source','origin','fromStation','sourceStation'])||from;const dst=pick(t,['to','destination','dest','toStation','destinationStation'])||to;
+   const duration=pick(t,['duration','travelTime','journeyDuration']);const days=pick(t,['runningDays','days','runDays','runsOn']);
+   const classes=pick(t,['classes','availableClasses','classTypes']);const fare=pick(t,['fare','minFare','price']);const availability=pick(t,['availability','seatAvailability','status']);
+   const details=[classes?'<span>Classes: '+escapeRailHTML(display(classes))+'</span>':'',fare?'<span>Fare: '+escapeRailHTML(display(fare))+'</span>':'',availability?'<span>Availability: '+escapeRailHTML(display(availability))+'</span>':''].filter(Boolean).join('');
+   return '<article class="irctc-train-row"><div class="irctc-train-top"><div class="irctc-train-title"><strong>'+escapeRailHTML(display(name)||'Train service')+'</strong><span>Train no. '+escapeRailHTML(display(number)||'Not supplied')+'</span></div><div class="irctc-train-days">'+(days?'Runs: '+escapeRailHTML(display(days)):'Train schedule')+'</div></div><div class="irctc-train-times"><div><strong>'+escapeRailHTML(display(dep)||'--:--')+'</strong><span>'+escapeRailHTML(display(src))+'</span></div><div class="irctc-duration"><span>'+escapeRailHTML(display(duration)||'Duration not supplied')+'</span><i></i></div><div><strong>'+escapeRailHTML(display(arr)||'--:--')+'</strong><span>'+escapeRailHTML(display(dst))+'</span></div></div>'+(details?'<div class="irctc-train-meta">'+details+'</div>':'')+'<div class="irctc-train-foot">Verify journey-date availability and final fare on IRCTC before booking</div></article>';
+  }).join('');
+  return '<div class="irctc-results-head"><div><strong>'+escapeRailHTML(String(content.count??trains.length))+' trains found</strong><span>'+escapeRailHTML(from)+' → '+escapeRailHTML(to)+'</span></div><small>Route data from railway provider</small></div>'+rows;
  }
- if(Array.isArray(content.trains)&&content.trains.length===0){
-  const from=content.from?.name||content.from?.code||'selected origin';
-  const to=content.to?.name||content.to?.code||'selected destination';
-  return '<div class="rail-empty-state"><strong>No direct trains found in the current railway data source</strong><p style="margin:6px 0 0">The provider returned zero train records for '+escapeRailHTML(from)+' to '+escapeRailHTML(to)+'. This does not prove that no train operates on this route. Check the route and date on <a href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer">IRCTC ↗</a>.</p></div>';
+ if(Array.isArray(content.trains)&&trains.length===0){
+  const from=content.from?.name||content.from?.code||'selected origin',to=content.to?.name||content.to?.code||'selected destination';
+  return '<div class="rail-empty-state"><strong>No train records returned for this route</strong><p>The connected data provider returned no train entries for '+escapeRailHTML(from)+' to '+escapeRailHTML(to)+'. Try station codes or verify the route and date on <a href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener noreferrer">IRCTC ↗</a>.</p></div>';
+ }
+ if(Array.isArray(content.journeys)&&content.journeys.length){
+  return '<div class="irctc-results-head"><div><strong>'+content.journeys.length+' connecting options</strong><span>Suggested route combinations</span></div></div>'+content.journeys.map((j,i)=>'<article class="irctc-train-row"><div class="irctc-train-title"><strong>Journey option '+(i+1)+'</strong></div>'+railFormatValue(j,'',0)+'</article>').join('');
  }
  const summary=payload.success===true?'<p class="rail-api-status">Provider response received</p>':'';
- return '<style>.rail-data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.rail-data-field{min-width:0;padding:10px 11px;border:1px solid var(--steel);border-radius:9px;background:#fff}.rail-data-field small{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;margin-bottom:4px}.rail-data-field>div{font-size:12px;font-weight:650;color:var(--slate);overflow-wrap:anywhere}.rail-data-list{display:grid;gap:8px}.rail-data-item{padding:10px;border:1px solid var(--steel);border-radius:9px;background:#fff}.rail-empty{color:var(--muted);font-size:11px;font-weight:400}.rail-data-field .rail-data-grid{margin-top:6px}.rail-empty-state{padding:14px;border:1px solid var(--steel);border-radius:10px;background:#fff}.rail-empty-state strong{font-size:13px}.rail-empty-state p{font-size:12px;line-height:1.6;color:var(--muted)}.rail-api-status{font-size:10px;color:var(--muted);margin:0 0 8px}</style>'+summary+railFormatValue(content,'',0);
+ return summary+railFormatValue(content,'',0);
 }
 function railShowData(title,data){
  const root=document.getElementById('rail-plan-results');
