@@ -1,0 +1,15 @@
+/* Shared DigiTravel experience refresh */
+:root{--dt-navy:#102b46;--dt-teal:#087e83;--dt-orange:#f47b35;--dt-ink:#172536;--dt-muted:#687789;--dt-line:#e2e8ed}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",Inter,system-ui,sans-serif!important;background:#f5f8fc!important;color:var(--dt-ink)}
+a{transition:color .18s ease}
+button,.btn,a[class*=btn]{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:hover,.btn:hover,a[class*=btn]:hover{transform:translateY(-1px)}
+header,nav{position:relative}
+main{max-width:1240px;margin-inline:auto}
+section{scroll-margin-top:90px}
+input,select,textarea{border-radius:11px!important}
+button,.btn{border-radius:11px}
+.card,.panel,.post-card,.blog-card,.trip-card,.destination-card,.feature-card{border:1px solid var(--dt-line);border-radius:18px;box-shadow:0 8px 26px rgba(16,43,70,.07)}
+img{max-width:100%}
+@media(max-width:720px){main{padding-inline:14px}h1{line-height:1.12}section{scroll-margin-top:72px}}
