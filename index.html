@@ -1162,7 +1162,6 @@ const DESTINATIONS=[
 ];
 
 const CATEGORIES=[
-  {id:"all",label:"All Destinations",icon:"🗺️"},
   {id:"hill",label:"Hill Stations",icon:"🏔️"},
   {id:"beach",label:"Beaches",icon:"🏖️"},
   {id:"pilgrimage",label:"Pilgrimage",icon:"🛕"},
@@ -1389,7 +1388,7 @@ function handleSrch(type,name){
 /* ═══════════════════════ HOME INIT ═══════════════════════ */
 function renderHomeCats(){
   document.getElementById('home-cats').innerHTML=CATEGORIES.map(c=>`
-    <button class="cat-chip${c.id==='all'?' act':''}" onclick="filterDest('${c.id}')">${c.icon} ${c.label}</button>`).join('');
+    <button class="cat-chip" onclick="filterDest('${c.id}')">${c.icon} ${c.label}</button>`).join('');
 }
 function renderHomeFeatured(){
   document.getElementById('home-featured').innerHTML=DESTINATIONS.slice(0,6).map(d=>destCardHTML(d)).join('');
