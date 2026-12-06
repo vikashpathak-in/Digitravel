@@ -2403,19 +2403,48 @@ function lookupRailLiveStatus(){
     .catch(()=>{result.innerHTML='<div style="margin-top:12px;padding:13px;border:1px solid #fecaca;border-radius:10px;background:#fff7f7;color:#991b1b;font-size:12px">Could not connect to the rail service. Check the Worker URL and try again later.</div>';});
 }
 
-async function railLookup(endpoint,resultId,loadingText){
+async const DIGITRAVEL_RAIL_CACHE=new Map();
+let DIGITRAVEL_RAIL_QUEUE=Promise.resolve();
+let DIGITRAVEL_RAIL_LAST_REQUEST=0;
+function railApiRequest(url,options={}){
+ const method=String(options.method||'GET').toUpperCase();
+ const key=method+' '+url+' '+(options.body||'');
+ const cached=DIGITRAVEL_RAIL_CACHE.get(key);
+ if(cached&&Date.now()-cached.time<60000)return Promise.resolve(cached.payload);
+ const run=async()=>{
+  const wait=Math.max(0,6200-(Date.now()-DIGITRAVEL_RAIL_LAST_REQUEST));
+  if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+  DIGITRAVEL_RAIL_LAST_REQUEST=Date.now();
+  const response=await fetch(url,options);
+  const payload=await response.json().catch(()=>({}));
+  if(response.status===429||/rate limit exceeded|maximum 10 requests per minute/i.test(payload?.error?.message||payload?.message||'')){
+   const err=new Error('Railway provider limit reached (10 requests per minute). Please wait 60 seconds before trying again.');
+   err.status=429;throw err;
+  }
+  if(!response.ok||payload.success===false)throw new Error(payload?.error?.message||payload?.message||('Railway service returned HTTP '+response.status+'.'));
+  DIGITRAVEL_RAIL_CACHE.set(key,{time:Date.now(),payload});
+  return payload;
+ };
+ const task=DIGITRAVEL_RAIL_QUEUE.then(run,run);
+ DIGITRAVEL_RAIL_QUEUE=task.then(()=>undefined,()=>undefined);
+ return task;
+}
+function railApiErrorMessage(error){
+ return error?.status===429||/rate limit|10 requests per minute/i.test(error?.message||'')
+  ?'The railway data provider allows 10 requests per minute and is currently busy. Please wait 60 seconds, then try again.'
+  :(error?.message||'Railway enquiry failed. Please try again.');
+}
+function railLookup(endpoint,resultId,loadingText){
  const result=document.getElementById(resultId);if(!result)return;
  if(!DIGITRAVEL_RAIL_API_BASE){result.textContent='Rail data service is not configured.';return;}
  result.innerHTML='<p style="margin-top:12px;font-size:13px;color:var(--muted)">'+escapeRailHTML(loadingText)+'</p>';
  try{
-  const response=await fetch(DIGITRAVEL_RAIL_API_BASE.replace(/\/$/,'')+endpoint,{headers:{'Accept':'application/json'}});
-  const payload=await response.json().catch(()=>({}));
-  if(!response.ok||payload.success===false)throw new Error(payload?.error?.message||'Rail enquiry failed. Please try again.');
+  const payload=await railApiRequest(DIGITRAVEL_RAIL_API_BASE.replace(/\/$/,'')+endpoint,{headers:{'Accept':'application/json'}});
   const data=payload.data||payload;
   const card=document.createElement('div');card.style.cssText='margin-top:12px;padding:14px;border:1px solid var(--steel);border-radius:12px;background:var(--ice)';
   const body=document.createElement('div');body.innerHTML=railFormatData(data);card.appendChild(body);const note=document.createElement('p');note.style.cssText='font-size:10px;color:var(--muted);margin:10px 0 0';note.textContent='Third-party railway data. Verify important details on official railway channels.';card.appendChild(note);
   result.replaceChildren(card);
- }catch(error){result.innerHTML='<p role="alert" style="margin-top:12px;padding:12px;border-radius:10px;background:#fff7f7;color:#991b1b;font-size:12px">'+escapeRailHTML(error.message||'Could not connect to railway service.')+'</p>';}
+ }catch(error){result.innerHTML='<p role="alert" style="margin-top:12px;padding:12px;border-radius:10px;background:#fff7f7;color:#991b1b;font-size:12px">'+escapeRailHTML(railApiErrorMessage(error))+'</p>';}
 }
 function lookupRailSchedule(event){
  event.preventDefault();const number=document.getElementById('dt-schedule-number').value.trim();
@@ -2834,14 +2863,14 @@ async function submitRailPlan(e){
  }
  status.textContent='Searching direct trains and possible connecting routes…';
  const base=DIGITRAVEL_RAIL_API_BASE.replace(/\/$/,'');
- const jobs=[fetch(base+'/api/rail/trains/between/'+encodeURIComponent(from)+'/'+encodeURIComponent(to)).then(async r=>{const d=await r.json();if(!r.ok||d.success===false)throw new Error(d?.error?.message||'Direct train search failed');return d;})];
- if(maxTransfers>0)jobs.push(fetch(base+'/api/rail/journeys/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stops:[from,to],maxTransfers})}).then(async r=>{const d=await r.json();if(!r.ok||d.success===false)throw new Error(d?.error?.message||'Connecting route search failed');return d;}));
+ const jobs=[railApiRequest(base+'/api/rail/trains/between/'+encodeURIComponent(from)+'/'+encodeURIComponent(to))];
+ if(maxTransfers>0)jobs.push(railApiRequest(base+'/api/rail/journeys/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stops:[from,to],maxTransfers})}));
  const outcomes=await Promise.allSettled(jobs);
  let shown=0;
- if(outcomes[0].status==='fulfilled'){railShowData('Direct trains',outcomes[0].value);shown++;}else{status.textContent='Direct train search: '+outcomes[0].reason.message;}
- if(maxTransfers>0){if(outcomes[1].status==='fulfilled'){railShowData('Journey planner results',outcomes[1].value);shown++;}else{const p=document.createElement('p');p.textContent='Connecting route search: '+outcomes[1].reason.message;results.appendChild(p);}}
+ if(outcomes[0].status==='fulfilled'){railShowData('Direct trains',outcomes[0].value);shown++;}else{status.textContent='Direct train search: '+railApiErrorMessage(outcomes[0].reason);}
+ if(maxTransfers>0){if(outcomes[1].status==='fulfilled'){railShowData('Journey planner results',outcomes[1].value);shown++;}else{const p=document.createElement('p');p.textContent='Connecting route search: '+railApiErrorMessage(outcomes[1].reason);results.appendChild(p);}}
  if(shown){status.textContent='Search completed. Review the returned train data, then verify date, class, fare and seat availability on IRCTC before booking.';}
- if(!shown&&outcomes[0].status==='rejected')status.textContent='No route data received. '+outcomes[0].reason.message;
+ if(!shown&&outcomes[0].status==='rejected')status.textContent='No route data received. '+railApiErrorMessage(outcomes[0].reason);
 }
 
 
