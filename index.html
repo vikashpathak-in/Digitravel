@@ -2359,7 +2359,7 @@ async function railLookup(endpoint,resultId,loadingText){
  if(!DIGITRAVEL_RAIL_API_BASE){result.textContent='Rail data service is not configured.';return;}
  result.innerHTML='<p style="margin-top:12px;font-size:13px;color:var(--muted)">'+escapeRailHTML(loadingText)+'</p>';
  try{
-  const response=await fetch(DIGITRAVEL_RAIL_API_BASE.replace(/\\/$/,'')+endpoint,{headers:{'Accept':'application/json'}});
+  const response=await fetch(DIGITRAVEL_RAIL_API_BASE.replace(/\/$/,'')+endpoint,{headers:{'Accept':'application/json'}});
   const payload=await response.json().catch(()=>({}));
   if(!response.ok||payload.success===false)throw new Error(payload?.error?.message||'Rail enquiry failed. Please try again.');
   const data=payload.data||payload;
