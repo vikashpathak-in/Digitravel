@@ -1548,12 +1548,32 @@ function renderDests(){
   document.getElementById('all-dests').innerHTML=DESTINATIONS.map(d=>destCardHTML(d)).join('');
 }
 function filterDest(cat){
-  document.querySelectorAll('.cat-chip').forEach(b=>b.classList.remove('act'));
-  document.querySelectorAll('.cat-chip').forEach(b=>{if(b.textContent.trim().toLowerCase().includes(cat)||cat==='all')b.classList.add('act');});
-  const filtered=cat==='all'?DESTINATIONS:DESTINATIONS.filter(d=>d.cat===cat);
-  const grid=document.getElementById('all-dests')||document.getElementById('home-featured');
+  const category=String(cat||'all').toLowerCase().trim();
+  const filtered=category==='all'?DESTINATIONS:DESTINATIONS.filter(d=>{
+    const value=String(d.cat||'').toLowerCase().replace(/[\\s_-]+/g,'');
+    const wanted=category.replace(/[\\s_-]+/g,'');
+    return value===wanted || (wanted==='hill'&&value.includes('hill')) ||
+      (wanted==='beach'&&value.includes('beach')) ||
+      (wanted==='hidden'&&(value.includes('hidden')||d.hidden===true)) ||
+      (wanted==='wildlife'&&value.includes('wildlife')) ||
+      (wanted==='nature'&&value.includes('nature')) ||
+      (wanted==='pilgrimage'&&value.includes('pilgrimage')) ||
+      (wanted==='heritage'&&value.includes('heritage')) ||
+      (wanted==='adventure'&&value.includes('adventure'));
+  });
+  nav('destinations');
+  const grid=document.getElementById('all-dests');
   if(grid) grid.innerHTML=filtered.map(d=>destCardHTML(d)).join('');
-  if(cat!=='all') nav('destinations');
+  document.querySelectorAll('#dest-filter-row .cat-chip').forEach(b=>{
+    const active=category==='all'?b.textContent.includes('All Destinations'):b.getAttribute('onclick')?.includes("'"+category+"'");
+    b.classList.toggle('act',!!active);
+  });
+  document.querySelectorAll('#home-cats .cat-chip').forEach(b=>{
+    const active=b.getAttribute('onclick')?.includes("'"+category+"'");
+    b.classList.toggle('act',!!active);
+  });
+  const heading=document.querySelector('#page-destinations .sec-title');
+  if(heading) heading.textContent=category==='all'?'All Destinations':(CATEGORIES.find(x=>x.id===category)?.label||'Destinations');
 }
 
 /* ═══════════════════════ DESTINATION DETAIL ═══════════════════════ */
