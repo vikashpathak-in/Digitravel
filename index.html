@@ -1144,4 +1144,59 @@ function dtLiveOfferShow(i){
 document.querySelectorAll('.dt-live-offer-card').forEach(b=>b.addEventListener('click',()=>dtLiveOfferShow(Number(b.dataset.offer))));
 function dtLiveOfferDismiss(){localStorage.setItem('dt-live-offer-dismissed','offers-2026-12-29-v1');document.getElementById('dt-live-offer-announcement').style.display='none';}
 if(!localStorage.getItem('dt-live-offer-dismissed'))document.getElementById('dt-live-offer-announcement').style.display='block';
-</script><section aria-label="Latest article 31 December 2026" style="max-width:1040px;margin:26px auto;padding:20px;border:1px solid #d9e2ea;border-radius:14px;background:#fff;color:#203040"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Train Travel · Latest article · 31 December 2026</p><h2 style="margin:0 0 8px;font-size:22px"><a href="blog-indian-train-journey-final-24-hour-checklist-2026-12-31.html">The Final 24-Hour Train Journey Checklist: Tickets, Boarding and Backup Plans</a></h2><p style="margin:0 0 10px">Check PNR, boarding station, ID, platform updates and onward connections before departure.</p><a href="blog-indian-train-journey-final-24-hour-checklist-2026-12-31.html">Read the latest guide →</a> · <a href="blogs.html">All articles</a></section></body></html>
+</script><section aria-label="Latest article 31 December 2026" style="max-width:1040px;margin:26px auto;padding:20px;border:1px solid #d9e2ea;border-radius:14px;background:#fff;color:#203040"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Train Travel · Latest article · 31 December 2026</p><h2 style="margin:0 0 8px;font-size:22px"><a href="blog-indian-train-journey-final-24-hour-checklist-2026-12-31.html">The Final 24-Hour Train Journey Checklist: Tickets, Boarding and Backup Plans</a></h2><p style="margin:0 0 10px">Check PNR, boarding station, ID, platform updates and onward connections before departure.</p><a href="blog-indian-train-journey-final-24-hour-checklist-2026-12-31.html">Read the latest guide →</a> · <a href="blogs.html">All articles</a></section>
+<!-- New Year 2027 countdown and site-specific greeting -->
+<style>
+#ny27-countdown{position:relative;z-index:10000;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#087e8b;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center}
+#ny27-countdown strong{font-weight:850;letter-spacing:.02em}
+#ny27-countdown .ny27-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+#ny27-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,28,.68)}
+#ny27-overlay.ny27-open{display:flex}
+#ny27-card{position:relative;width:min(480px,100%);padding:30px 24px;border-radius:22px;background:#fff;color:#182536;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.28);font-family:system-ui,sans-serif}
+#ny27-card .ny27-kicker{margin:0 0 8px;color:#087e8b;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+#ny27-card h2{margin:0 0 10px;font-size:clamp(30px,7vw,42px);line-height:1.1}
+#ny27-card p{margin:0 auto 18px;max-width:390px;line-height:1.65;color:#465365}
+#ny27-card .ny27-tag{font-weight:700;color:#087e8b}
+#ny27-close{border:0;border-radius:999px;padding:11px 22px;background:#087e8b;color:#fff;font-weight:750;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#ny27-card{animation:ny27-pop .35s ease-out}@keyframes ny27-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
+</style>
+<div id="ny27-countdown" role="status" aria-live="polite">
+ <strong>🎉 Happy New Year 2027</strong>
+ <span id="ny27-message">New Year countdown</span>
+ <span class="ny27-clock" id="ny27-clock">Loading…</span>
+</div>
+<div id="ny27-overlay" role="dialog" aria-modal="true" aria-labelledby="ny27-title">
+ <div id="ny27-card">
+  <p class="ny27-kicker">DigiTravel wishes you</p>
+  <h2 id="ny27-title">Happy New Year 2027! 🎉</h2>
+  <p class="ny27-tag">New journeys and memorable destinations await.</p>
+  <p>May your 2027 be full of safe journeys, new places and unforgettable experiences. Plan better and travel smarter.</p>
+  <button id="ny27-close" type="button">Thank you</button>
+ </div>
+</div>
+<script>
+(function(){
+ const target=Date.parse('2027-01-01T00:00:00+05:30');
+ const popupStart=Date.parse('2027-01-01T08:00:00+05:30');
+ const popupEnd=Date.parse('2027-01-02T00:00:00+05:30');
+ const clock=document.getElementById('ny27-clock'),message=document.getElementById('ny27-message'),overlay=document.getElementById('ny27-overlay'),close=document.getElementById('ny27-close');
+ if(!clock||!message||!overlay||!close)return;
+ const storageKey='ny27_popup_seen_digitravel_20270101';
+ function tick(){
+  const now=Date.now(),diff=target-now;
+  if(diff>0){
+   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
+   message.textContent='The new year begins in';
+   clock.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';
+  }else{message.textContent='Wishing you a bright and successful year!';clock.textContent='2027 is here ✨';}
+  if(now>=popupStart&&now<popupEnd){let seen=false;try{seen=localStorage.getItem(storageKey)==='1'}catch(e){}if(!seen)overlay.classList.add('ny27-open');}
+ }
+ function dismiss(){overlay.classList.remove('ny27-open');try{localStorage.setItem(storageKey,'1')}catch(e){}}
+ close.addEventListener('click',dismiss);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('ny27-open'))dismiss()});
+ tick();setInterval(tick,1000);
+})();
+</script>
+
+</body></html>
