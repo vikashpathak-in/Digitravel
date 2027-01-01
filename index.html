@@ -620,6 +620,59 @@ footer{border-radius:24px 24px 0 0}
 .dt-product-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.2)}
 .dt-product-icon{font-size:27px;margin-bottom:10px}.dt-product-card strong{font-size:15px}.dt-product-card small{font-size:11px;color:#718096;margin-top:4px}.dt-product-card b{font-size:11px;color:#d65b22;margin-top:auto;padding-top:12px}
 @media(max-width:700px){.dt-product-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:22px}.dt-product-card{min-height:132px;padding:14px}}
+
+/* DigiTravel 2027 premium planner shell */
+:root{--saffron:#C89A3A;--saffron2:#A8791C;--gold:#D6AD55;--navy:#101F3B;--navy2:#172B4D;--cream:#F7F4ED;--ice:#FBFAF7;--steel:#E7E1D5;--ink:#18243A;--slate:#68758A;--radius:16px;--shadow:0 5px 22px rgba(16,31,59,.07);--shadow-lg:0 14px 36px rgba(16,31,59,.13)}
+#topnav{position:fixed;inset:0 auto 0 0;width:226px;height:100vh;z-index:500;background:linear-gradient(180deg,#101F3B,#172B4D);border:0;border-right:1px solid rgba(214,173,85,.22);box-shadow:8px 0 28px rgba(8,20,40,.12);overflow-y:auto}
+#topnav .nav-inner{height:auto;min-height:0;max-width:none;padding:25px 14px 14px;display:flex;flex-direction:column;align-items:stretch;gap:25px}
+#topnav .logo-btn{font-size:25px;justify-content:flex-start;padding:5px 10px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+#topnav .dt-brand-mark{color:#D6AD55}
+#topnav .nav-links{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;width:100%}
+#topnav .nav-btn,#topnav .nav-btn-cta,#topnav .btn-dark{display:flex;align-items:center;width:100%;min-height:43px;padding:10px 13px;border-radius:10px;text-align:left;font-size:13px;font-weight:650;color:rgba(255,255,255,.82);background:transparent}
+#topnav .nav-btn:hover,#topnav .nav-btn.act{background:rgba(214,173,85,.15);color:#F5D58B}
+#topnav .nav-btn-cta{background:linear-gradient(135deg,#D8B45E,#B9872B);color:#14213B;justify-content:center;font-weight:850;margin-top:8px}
+#topnav .btn-dark{justify-content:center;border:1px solid rgba(255,255,255,.14)}
+#topnav .ham,#topnav #mob-menu{display:none!important}
+body{padding:0 0 0 226px;background:var(--cream)}
+#page-home{min-height:100vh}
+#hero{padding:48px 24px 56px;background:linear-gradient(120deg,#101F3B,#1E4168 58%,#9A7840)}
+#hero::before{background:radial-gradient(ellipse at 85% 12%,rgba(214,173,85,.22),transparent 45%),linear-gradient(90deg,rgba(12,25,48,.25),transparent)}
+.hero-title{font-family:var(--font-d);font-size:clamp(34px,4.5vw,56px)}
+.hero-title .hl{-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,#F4D58D,#D6AD55)}
+.hero-eyebrow{background:rgba(214,173,85,.16);border-color:rgba(214,173,85,.35);color:#F4D58D}
+.dt-product-card{border-radius:14px!important;border:1px solid rgba(214,173,85,.3)!important;background:rgba(255,255,255,.97)!important;box-shadow:0 12px 30px rgba(0,0,0,.14)}
+#page-home .sec-eyebrow{color:#A8791C}
+#page-home .sec-title{color:#18243A}
+#page-home .card,#page-home .dest-card,#page-home .state-card{border-color:#E7E1D5;box-shadow:var(--shadow)}
+.dt-planner-overview{padding:30px 22px 12px;background:linear-gradient(180deg,#F7F4ED,#F2EEE5)}
+.dt-planner-grid{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:14px;max-width:1180px;margin:0 auto}
+.dt-planner-panel{background:#fff;border:1px solid #E6E0D4;border-radius:16px;padding:17px;box-shadow:0 5px 20px rgba(16,31,59,.06);min-width:0}
+.dt-planner-panel h3{font-size:14px;color:#172B4D;margin-bottom:12px}
+.dt-plan-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F0EDE6;font-size:12px;color:#46546A}
+.dt-plan-row:last-child{border:0}
+.dt-plan-day{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:10px;background:#F4EBD5;color:#946A1C;font-weight:850;font-size:11px}
+.dt-route-map{height:138px;border-radius:12px;background:linear-gradient(135deg,#E7EFE8,#DDE9E7);position:relative;overflow:hidden;display:grid;place-items:center;color:#426B66;font-size:12px;font-weight:750}
+.dt-route-map:before{content:"";position:absolute;width:75%;height:2px;background:repeating-linear-gradient(90deg,#B58A38 0 7px,transparent 7px 13px);transform:rotate(-17deg)}
+.dt-route-points{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around}
+.dt-route-points span{z-index:1;background:#fff;border:2px solid #B58A38;border-radius:50%;width:13px;height:13px}
+.dt-budget-track{height:9px;background:#EEE9DF;border-radius:20px;overflow:hidden;margin:12px 0}
+.dt-budget-track span{display:block;width:64%;height:100%;background:linear-gradient(90deg,#B9872B,#E2C47C);border-radius:20px}
+.dt-planner-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.dt-planner-actions a{font-size:11px;font-weight:800;color:#8A641F;background:#F7F1E5;border-radius:8px;padding:8px 10px}
+@media(max-width:900px){.dt-planner-grid{grid-template-columns:1fr 1fr}.dt-planner-panel:last-child{grid-column:1/-1}}
+@media(max-width:760px){
+ #topnav{position:sticky;inset:0;width:100%;height:auto;overflow:visible}
+ #topnav .nav-inner{height:auto;min-height:56px;max-width:100%;padding:8px 15px;display:flex;flex-direction:row;align-items:center;gap:8px}
+ #topnav .logo-btn{font-size:21px;padding:4px 0;border:0}
+ #topnav .nav-links{display:none}
+ #topnav .ham{display:block!important;margin-left:auto;font-size:24px}
+ #topnav #mob-menu{display:none!important}
+ body{padding:0 0 62px}
+ .dt-planner-grid{grid-template-columns:1fr}
+ .dt-planner-panel:last-child{grid-column:auto}
+ #hero{padding:35px 15px 40px}
+}
+@media(min-width:761px){#bnav{display:none!important}}
 </style>
 <link rel="canonical" href="https://vikashpathak-in.github.io/Digitravel/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -795,6 +848,36 @@ footer{border-radius:24px 24px 0 0}
       <div style="text-align:center"><div style="font-family:var(--font-d);font-size:24px;font-weight:900;color:#F9A825">Free</div><div style="font-size:11px;opacity:.7">No Booking Fees</div></div>
     </div>
   </div>
+
+  <!-- Premium trip planner overview -->
+  <section class="dt-planner-overview" aria-label="Trip planning dashboard">
+    <div class="wrap" style="padding:0 0 14px">
+      <div class="sec-eyebrow">Your travel workspace</div>
+      <h2 class="sec-title" style="margin-bottom:5px">Plan your next journey</h2>
+      <p class="sec-sub">Keep your itinerary, route, budget and travel checklist together.</p>
+    </div>
+    <div class="dt-planner-grid">
+      <article class="dt-planner-panel">
+        <h3>🗓️ Sample itinerary</h3>
+        <div class="dt-plan-row"><span class="dt-plan-day">DAY 1</span><span><strong>Arrival & local exploration</strong><br><small>Check-in · nearby attractions</small></span></div>
+        <div class="dt-plan-row"><span class="dt-plan-day">DAY 2</span><span><strong>Main sightseeing</strong><br><small>Top places · local food</small></span></div>
+        <div class="dt-plan-row"><span class="dt-plan-day">DAY 3</span><span><strong>Return journey</strong><br><small>Checkout · departure</small></span></div>
+        <div class="dt-planner-actions"><a href="group-trips.html">Build itinerary ↗</a><a href="#" onclick="nav('templates');return false">Trip templates ↗</a></div>
+      </article>
+      <article class="dt-planner-panel">
+        <h3>📍 Journey route</h3>
+        <div class="dt-route-map" role="img" aria-label="Illustrative route map preview"><div class="dt-route-points"><span></span><span></span><span></span></div>Route preview</div>
+        <div class="dt-planner-actions"><a href="#" onclick="nav('destinations');return false">Explore destinations ↗</a><a href="trains.html">Train options ↗</a></div>
+      </article>
+      <article class="dt-planner-panel">
+        <h3>💰 Budget snapshot</h3>
+        <div style="font-size:12px;color:#68758A">Illustrative trip budget allocation</div>
+        <div class="dt-budget-track"><span></span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#68758A"><span>Planned costs</span><strong style="color:#172B4D">Plan your budget</strong></div>
+        <div class="dt-planner-actions"><a href="#" onclick="nav('budget');return false">Open budget planner ↗</a></div>
+      </article>
+    </div>
+  </section>
 
   <!-- Quick Categories -->
   <div style="padding:36px 0 28px">
