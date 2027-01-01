@@ -758,6 +758,40 @@ body{min-height:100vh}
  #topnav .nav-btn,#topnav .nav-btn-cta,#topnav .btn-dark{min-height:29px;padding:5px 9px;font-size:11px}
 }
 
+
+/* Booking-first home experience */
+#page-home>#hero.dt-booking-hero{padding:clamp(13px,2vh,22px) 18px!important;background:linear-gradient(118deg,#101F3B 0%,#1b385d 58%,#8b7041 100%)!important}
+.dt-booking-heading .hero-title{font-size:clamp(25px,3vw,39px);margin:5px 0}
+.dt-booking-heading .hero-sub{font-size:12px;margin:0 auto 12px}
+.dt-booking-box{max-width:1030px;margin:0 auto;background:#fff;border-radius:15px;padding:12px 14px 9px;color:#18243A;box-shadow:0 14px 34px #07172c55;text-align:left}
+.dt-booking-tabs{display:flex;gap:5px;border-bottom:1px solid #e9e5dc;padding-bottom:8px;margin-bottom:10px}
+.dt-booking-tab{border:0;background:#f4f2ed;color:#34435a;padding:8px 15px;border-radius:9px;font-weight:800;font-size:12px;cursor:pointer}
+.dt-booking-tab.active{background:#172b4d;color:#f3d38c}
+.dt-booking-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:9px;align-items:end}
+.dt-booking-form[hidden]{display:none}
+.dt-booking-form label{font-size:10px;font-weight:800;color:#596579;display:grid;gap:5px}
+.dt-booking-form input{width:100%;min-width:0;height:37px;border:1px solid #d9dfe7;border-radius:8px;padding:0 10px;font-size:12px;color:#18243A;background:#fff}
+.dt-search-btn{height:37px;border:0;border-radius:8px;padding:0 17px;background:linear-gradient(135deg,#d9b45d,#b9872b);color:#14213b;font-weight:900;cursor:pointer;white-space:nowrap}
+.dt-booking-note{font-size:9px;color:#7b8492;margin:7px 2px 0}
+.dt-travel-insight{max-width:1030px;margin:10px auto 0;display:flex;align-items:center;gap:12px;text-align:left;background:#ffffff17;border:1px solid #ffffff2b;border-radius:9px;padding:8px 12px;color:#fff;font-size:10px}
+.dt-insight-label{color:#f2d18a;font-weight:900;letter-spacing:.07em;white-space:nowrap}
+#dt-insight-text{flex:1}
+.dt-insight-next{font-size:9px;color:#d8dce4;white-space:nowrap}
+@media(max-width:760px){
+ #page-home>#hero.dt-booking-hero{padding:12px 10px!important}
+ .dt-booking-heading .hero-title{font-size:25px}
+ .dt-booking-heading .hero-sub{font-size:10px;margin-bottom:9px}
+ .dt-booking-box{padding:9px;border-radius:12px}
+ .dt-booking-tabs{gap:4px;justify-content:space-between}
+ .dt-booking-tab{padding:7px 8px;font-size:10px;flex:1}
+ .dt-booking-form{grid-template-columns:1fr 1fr;gap:7px}
+ .dt-booking-form label{font-size:9px}
+ .dt-booking-form input{height:33px;font-size:11px}
+ .dt-search-btn{height:34px;font-size:10px;padding:0 8px}
+ .dt-travel-insight{font-size:9px;gap:6px;padding:7px}
+ .dt-insight-next{display:none}
+}
+
 </style>
 <link rel="canonical" href="https://vikashpathak-in.github.io/Digitravel/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -897,34 +931,50 @@ body{min-height:100vh}
 ════════════════════════════════════ -->
 <div id="page-home" class="page active">
 
-  <!-- Hero — ViaWorld style -->
-  <div id="hero">
+  <!-- Booking-first travel homepage -->
+  <div id="hero" class="dt-booking-hero">
     <div class="hero-inner">
-      <div class="hero-eyebrow">✦ India's #1 Travel Knowledge & Planning Hub</div>
-      <h1 class="hero-title">
-        Explore India<br/>
-        <span class="hl">Like Never Before</span>
-      </h1>
-      <p class="hero-sub">Discover destinations, pilgrimage guides, hidden gems and travel services across India.</p>
-
-      <!-- Dedicated travel products, each with its own page -->
-      <div class="dt-product-hub" aria-label="DigiTravel services">
-        <a class="dt-product-card" href="./flights.html"><span class="dt-product-icon">✈️</span><strong>Flights</strong><small>Search flight options</small><b>Explore →</b></a>
-        <a class="dt-product-card" href="./trains.html"><span class="dt-product-icon">🚆</span><strong>Trains</strong><small>Find trains by route</small><b>Search trains →</b></a>
-        <a class="dt-product-card" href="./holidays.html"><span class="dt-product-icon">🏖️</span><strong>Holiday Packages</strong><small>Discover places and trips</small><b>Explore holidays →</b></a>
-        <a class="dt-product-card" href="./hotels.html"><span class="dt-product-icon">🏨</span><strong>Hotels</strong><small>Find a place to stay</small><b>Explore hotels →</b></a>
+      <div class="dt-booking-heading">
+        <div class="hero-eyebrow">✦ Plan less. Travel more.</div>
+        <h1 class="hero-title">Where do you want to <span class="hl">go next?</span></h1>
+        <p class="hero-sub">Compare travel options, discover places and plan your next journey with DigiTravel.</p>
       </div>
-      <div class="hero-pills">
-        <span class="hero-pill" onclick="nav('states')">🗺️ 36 States & UTs</span>
-        <span class="hero-pill" onclick="filterDest('pilgrimage')">🛕 Pilgrimage</span>
-        <span class="hero-pill" onclick="filterDest('hill')">🏔️ Hill Stations</span>
-        <span class="hero-pill" onclick="nav('hidden')">💎 Hidden Gems</span>
-        <span class="hero-pill" onclick="nav('templates')">📋 Trip Templates</span>
-        <span class="hero-pill" onclick="nav('compare')">🔗 Compare Booking</span>
+      <div class="dt-booking-box">
+        <div class="dt-booking-tabs" role="tablist" aria-label="Choose travel type">
+          <button class="dt-booking-tab active" type="button" data-kind="flight" onclick="dtSetBookingTab('flight')">✈ Flights</button>
+          <button class="dt-booking-tab" type="button" data-kind="train" onclick="dtSetBookingTab('train')">🚆 Trains</button>
+          <button class="dt-booking-tab" type="button" data-kind="hotel" onclick="dtSetBookingTab('hotel')">🏨 Hotels</button>
+          <button class="dt-booking-tab" type="button" data-kind="holiday" onclick="dtSetBookingTab('holiday')">🏖 Holidays</button>
+        </div>
+        <div class="dt-booking-form" data-panel="flight">
+          <label>From<input id="dt-flight-from" placeholder="City or airport" autocomplete="off"></label>
+          <label>To<input id="dt-flight-to" placeholder="Where to?" autocomplete="off"></label>
+          <label>Departure<input id="dt-flight-date" type="date"></label>
+          <button type="button" class="dt-search-btn" onclick="dtHomeSearch('flight')">Search flights →</button>
+        </div>
+        <div class="dt-booking-form" data-panel="train" hidden>
+          <label>From<input id="dt-train-from" placeholder="Departure station"></label>
+          <label>To<input id="dt-train-to" placeholder="Arrival station"></label>
+          <label>Journey date<input id="dt-train-date" type="date"></label>
+          <button type="button" class="dt-search-btn" onclick="dtHomeSearch('train')">Find trains →</button>
+        </div>
+        <div class="dt-booking-form" data-panel="hotel" hidden>
+          <label>Destination<input id="dt-hotel-place" placeholder="City or destination"></label>
+          <label>Check-in<input id="dt-hotel-in" type="date"></label>
+          <label>Check-out<input id="dt-hotel-out" type="date"></label>
+          <button type="button" class="dt-search-btn" onclick="dtHomeSearch('hotel')">Find hotels →</button>
+        </div>
+        <div class="dt-booking-form" data-panel="holiday" hidden>
+          <label>Destination<input id="dt-holiday-place" placeholder="Where would you like to go?"></label>
+          <label>Starting from<input id="dt-holiday-from" placeholder="Your city"></label>
+          <label>Travel date<input id="dt-holiday-date" type="date"></label>
+          <button type="button" class="dt-search-btn" onclick="dtHomeSearch('holiday')">Explore packages →</button>
+        </div>
+        <p class="dt-booking-note">Search and compare options, then continue to the provider for booking.</p>
       </div>
+      <div class="dt-travel-insight" aria-live="polite"><span class="dt-insight-label">✦ TRAVEL INSIGHT</span><span id="dt-insight-text">Plan ahead and compare total journey costs, including transfers and baggage.</span><span class="dt-insight-next">INSIGHT <b id="dt-insight-count">01 / 05</b></span></div>
     </div>
   </div>
-
   <!-- Stats bar -->
   <div style="background:var(--navy);color:#fff;padding:18px 24px">
     <div class="wrap" style="display:flex;gap:32px;justify-content:center;flex-wrap:wrap">
@@ -1386,6 +1436,29 @@ if(!localStorage.getItem('dt-live-offer-dismissed'))document.getElementById('dt-
    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')reg.update().catch(function(){});});
   }).catch(function(e){console.warn('DigiTravel update check failed',e)});
  });
+})();
+</script>
+
+<script>
+function dtSetBookingTab(kind){
+ document.querySelectorAll('.dt-booking-tab').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));
+ document.querySelectorAll('.dt-booking-form').forEach(p=>p.hidden=p.dataset.panel!==kind);
+}
+(function(){
+ const tips=[
+  'Compare the total journey cost, including transfers, baggage and convenience fees.',
+  'For train journeys, confirm station names and boarding details before payment.',
+  'Hotel location can matter as much as the room price. Check distance to your main attractions.',
+  'For a short break, compare travel time with the time you will actually have at the destination.',
+  'Check cancellation rules and baggage allowances before confirming a booking.'
+ ];
+ let i=0;const out=document.getElementById('dt-insight-text'),count=document.getElementById('dt-insight-count');
+ if(!out)return;
+ out.textContent=tips[0];
+ setInterval(()=>{i=(i+1)%tips.length;out.textContent=tips[i];count.textContent=String(i+1).padStart(2,'0')+' / '+String(tips.length).padStart(2,'0');},5500);
+ const today=new Date();const local=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ ['dt-flight-date','dt-train-date','dt-holiday-date','dt-hotel-in'].forEach(id=>{const el=document.getElementById(id);if(el){el.min=local;if(!el.value)el.value=local;}});
+ ['dt-hotel-out'].forEach(id=>{const el=document.getElementById(id);if(el){el.min=local;const d=new Date();d.setDate(d.getDate()+1);el.value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}});
 })();
 </script>
 </body></html>
